@@ -500,6 +500,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../export.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Export interactif (HTML)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../infographie.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Infographie</span></a>
   </div>
@@ -717,7 +723,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p><strong>Exemple</strong></p>
 <p>Des points en longitude/latitude, colorés par une valeur (<code>value</code>) ou un groupe (<code>group</code>), dimensionnés par une colonne (<code>size</code>), nommés (<code>labels</code>).</p>
-<div id="528f96c8" class="cell" data-execution_count="3">
+<div id="016c9009" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>(Chart(villes, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">7</span>))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    .map_points(<span class="st">'lon'</span>, <span class="st">'lat'</span>, value<span class="op">=</span><span class="st">'pluie'</span>, size<span class="op">=</span><span class="st">'pluie'</span>, labels<span class="op">=</span><span class="st">'ville'</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    .title(<span class="st">'Pluviométrie annuelle (mm)'</span>)</span>
@@ -732,7 +738,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="e9c942e1" class="cell" data-execution_count="4">
+<div id="dcbab058" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>(Chart(villes, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">7</span>))</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    .map_points(<span class="st">'lon'</span>, <span class="st">'lat'</span>, group<span class="op">=</span><span class="st">'zone'</span>, labels<span class="op">=</span><span class="st">'ville'</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    .title(<span class="st">'Zones agro-écologiques (illustratives)'</span>)</span>
@@ -748,7 +754,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Un <code>GeoDataFrame</code> de points (lu avec <code>geopandas.read_file</code>) se passe tel quel : <code>lon</code> et <code>lat</code> se déduisent de la géométrie. <code>boundary</code> dessine des zones (pays, régions) sous les points et cadre la carte dessus ; avec <code>basemap=False</code>, la carte n’a pas besoin de réseau. <code>colors</code> fixe la couleur de chaque groupe. Les étiquettes ne se chevauchent pas : chacune prend la première place libre autour de son point, dans l’ordre des lignes, et celles qui ne tiennent nulle part sont masquées et listées dans <code>chart.hidden_labels</code>. Une chaîne vide n’affiche pas d’étiquette.</p>
-<div id="73c6a196" class="cell" data-execution_count="5">
+<div id="e7ab0489" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>sites <span class="op">=</span> gpd.read_file(<span class="st">'../../examples/datasets/sites-touristiques-en-cote-divoire.geojson'</span>)</span>
@@ -895,7 +901,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p><strong>Exemple</strong></p>
 <p>Chaque zone d’un <code>GeoDataFrame</code> colorée selon une colonne : continue (barre de couleur) ou catégorielle (légende). Les zones se lisent avec <code>geopandas.read_file('zones.geojson')</code> (GeoJSON, shapefile, GeoPackage…). Ici, un parcellaire fictif construit avec shapely :</p>
-<div id="15e82fac" class="cell" data-execution_count="7">
+<div id="5f589bf1" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> shapely.geometry <span class="im">import</span> box</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -922,7 +928,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="fff3e8d7" class="cell" data-execution_count="8">
+<div id="7938d36e" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>(Chart(parcelles, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">5.5</span>))</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    .choropleth(<span class="st">'culture'</span>, labels<span class="op">=</span><span class="st">'parcelle'</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    .title(<span class="st">'Assolement'</span>)</span>
@@ -938,7 +944,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Pour une colonne numérique, <code>scheme</code> regroupe les valeurs en <code>k</code> <strong>classes</strong> de couleur : <code>'quantiles'</code> (même nombre de zones par classe), <code>'equal'</code> (intervalles égaux) ou <code>'natural'</code> (seuils naturels de Jenks, qui placent les coupures entre les groupes de valeurs). Les bornes sont dans <code>chart.classes</code>. Les zones sans valeur (<code>NaN</code>, par exemple après une jointure <code>merge(..., how='left')</code>) restent dessinées en gris.</p>
-<div id="8577d8b2" class="cell" data-execution_count="9">
+<div id="99f929ba" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>chart <span class="op">=</span> (Chart(parcelles, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">5.5</span>))</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    .choropleth(<span class="st">'rendement'</span>, labels<span class="op">=</span><span class="st">'parcelle'</span>, scheme<span class="op">=</span><span class="st">'natural'</span>, k<span class="op">=</span><span class="dv">4</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    .title(<span class="st">'Rendement par parcelle — 4 classes'</span>)</span>
@@ -1096,7 +1102,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p><strong>Exemple</strong></p>
 <p>Une flèche courbe par ligne, de l’origine vers la destination, d’épaisseur proportionnelle au volume (<code>weight</code>).</p>
-<div id="2fc4e5fa" class="cell" data-execution_count="11">
+<div id="aa62d3f5" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>dakar <span class="op">=</span> villes.set_index(<span class="st">'ville'</span>).loc[<span class="st">'Dakar'</span>]</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>flux <span class="op">=</span> (villes[villes[<span class="st">'ville'</span>].isin([<span class="st">'Saint-Louis'</span>, <span class="st">'Kaolack'</span>, <span class="st">'Tambacounda'</span>, <span class="st">'Kolda'</span>, <span class="st">'Ziguinchor'</span>])]</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>        .assign(vers<span class="op">=</span><span class="st">'Dakar'</span>, lon_dakar<span class="op">=</span>dakar[<span class="st">'lon'</span>], lat_dakar<span class="op">=</span>dakar[<span class="st">'lat'</span>],</span>
@@ -1221,7 +1227,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p><strong>Exemple</strong></p>
 <p>Les zones où les points se concentrent : densité de noyau, éventuellement pondérée (<code>weight</code>), en aplats de densité relative sur le fond de carte.</p>
-<div id="c0164a29" class="cell" data-execution_count="13">
+<div id="482fd1fb" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>(Chart(signalements, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">7</span>))</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    .density_map(<span class="st">'lon'</span>, <span class="st">'lat'</span>, show_points<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    .title(<span class="st">'Densité des signalements'</span>)</span>
@@ -1359,7 +1365,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p><strong>Exemple</strong></p>
 <p>Une grandeur mesurée en quelques points (stations) interpolée sur la zone, avec ses isolignes annotées — ici des <strong>isohyètes</strong>. L’interpolation (linéaire, sur une triangulation des stations) ne couvre que l’intérieur de l’enveloppe des points.</p>
-<div id="9164ed7d" class="cell" data-execution_count="15">
+<div id="0ddcb13e" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>(Chart(villes, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">7</span>))</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    .field_map(<span class="st">'lon'</span>, <span class="st">'lat'</span>, <span class="st">'pluie'</span>, labels<span class="op">=</span><span class="st">'ville'</span>, levels<span class="op">=</span><span class="dv">8</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    .title(<span class="st">'Pluviométrie annuelle (mm)'</span>)</span>
@@ -1480,7 +1486,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p><strong>Exemple</strong></p>
 <p>Des points reliés dans l’ordre (<code>order</code> : date, étape…), une ligne par groupe ; départ ●, arrivée ■ et flèches de sens.</p>
-<div id="ef736cd9" class="cell" data-execution_count="17">
+<div id="5ae58342" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>(Chart(transhumance, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">8</span>))</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    .route_map(<span class="st">'lon'</span>, <span class="st">'lat'</span>, order<span class="op">=</span><span class="st">'jour'</span>, labels<span class="op">=</span><span class="st">'etape'</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    .title(<span class="st">'Transhumance vers le sud-est'</span>)</span>
@@ -1543,7 +1549,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p><code>loc</code> vaut <code>'upper left'</code>, <code>'upper right'</code>, <code>'lower left'</code> ou <code>'lower right'</code>. La barre d’échelle est juste en degrés (corrigée selon la latitude) comme en coordonnées projetées en mètres.</p>
-<div id="0b5a198e" class="cell" data-execution_count="18">
+<div id="7bb89638" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>(Chart(villes, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">7.5</span>))</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    .map_points(<span class="st">'lon'</span>, <span class="st">'lat'</span>, value<span class="op">=</span><span class="st">'pluie'</span>, size<span class="op">=</span><span class="st">'pluie'</span>, labels<span class="op">=</span><span class="st">'ville'</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    .north_arrow()</span>

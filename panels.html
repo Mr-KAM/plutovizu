@@ -500,6 +500,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./export.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Export interactif (HTML)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./infographie.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Infographie</span></a>
   </div>
@@ -569,7 +575,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Tout le reste ne change pas : chaque graphique se chaîne comme d’habitude (<code>title</code>, <code>labels</code>, <code>set_colors</code>, <code>rounded</code>, <code>translate</code>…), y compris les graphiques à axe polaire ou 3D, les barres de couleur et les graphiques à plusieurs axes (<code>soil_properties</code>) : chacun reste dans son panneau.</p>
 <section id="grille" class="level2">
 <h2 class="anchored" data-anchor-id="grille">Grille</h2>
-<div id="ba60b59e" class="cell" data-execution_count="2">
+<div id="3938933e" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>climat <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'mois'</span>: <span class="bu">list</span>(<span class="st">'JFMAMJJASOND'</span>),</span>
@@ -604,7 +610,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="mosaïque" class="level2">
 <h2 class="anchored" data-anchor-id="mosaïque">Mosaïque</h2>
 <p>Pour des panneaux de tailles différentes, <code>mosaic</code> décrit la disposition en lettres, ligne par ligne, les lignes séparées par <code>;</code>. Une lettre répétée agrandit son panneau ; <code>.</code> laisse une case vide. Les panneaux se désignent alors par leur lettre :</p>
-<div id="887440dc" class="cell" data-execution_count="3">
+<div id="25a7ac70" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> Panels(mosaic<span class="op">=</span><span class="st">'AB;AC'</span>, figsize<span class="op">=</span>cm(<span class="dv">24</span>, <span class="dv">16</span>), labels<span class="op">=</span><span class="st">'(a)'</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Chart(climat, panel<span class="op">=</span>fig[<span class="st">'A'</span>]).walter_lieth(<span class="st">'mois'</span>, <span class="st">'temp'</span>, <span class="st">'pluie'</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Chart(essai, panel<span class="op">=</span>fig[<span class="st">'B'</span>]).boxplot([<span class="st">'rendement'</span>]).title(<span class="st">'Rendements'</span>)</span>

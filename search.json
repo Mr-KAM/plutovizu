@@ -300,6 +300,18 @@
     ]
   },
   {
+    "objectID": "api.html#export-interactif",
+    "href": "api.html#export-interactif",
+    "title": "Référence API",
+    "section": "Export interactif",
+    "text": "Export interactif\n\nto_html(filename=None, title=None, tooltips=True)\nPage web autonome : le graphique en SVG (même rendu que save()), infobulles sur les données, zoom, déplacement, téléchargement SVG/PNG. Avec filename, écrit le fichier et renvoie le graphique ; sans, renvoie le code HTML. Existe aussi sur Panels. Détails : Export interactif.\nChart(df).bar('region', 'rendement').to_html('rendements.html')\npage = Chart(df).line('mois', 'pluie').to_html()",
+    "crumbs": [
+      "Documentation",
+      "Référence",
+      "Référence API"
+    ]
+  },
+  {
     "objectID": "api.html#classe-panels",
     "href": "api.html#classe-panels",
     "title": "Référence API",
@@ -705,6 +717,54 @@
       "Documentation",
       "Mise en forme",
       "Infographie"
+    ]
+  },
+  {
+    "objectID": "export.html",
+    "href": "export.html",
+    "title": "Export interactif (HTML)",
+    "section": "",
+    "text": "to_html() transforme un graphique en page web interactive : le lecteur survole une barre ou un point pour lire sa valeur, zoome à la molette, se déplace en faisant glisser, revient à la vue d’origine par un double-clic, et télécharge l’image en SVG ou en PNG.\nLa page est autonome : un seul fichier, sans connexion ni bibliothèque à installer. Elle s’ouvre dans n’importe quel navigateur, s’envoie par courriel, se dépose sur un site ou une plateforme de formation. Le graphique y est dessiné exactement comme avec save().",
+    "crumbs": [
+      "Documentation",
+      "Mise en forme",
+      "Export interactif (HTML)"
+    ]
+  },
+  {
+    "objectID": "export.html#essayez",
+    "href": "export.html#essayez",
+    "title": "Export interactif (HTML)",
+    "section": "Essayez",
+    "text": "Essayez\nSurvolez les barres et les points, zoomez, faites glisser, double-cliquez :\nregions = pd.DataFrame({\n    'region': ['Gbêkê', 'Poro', 'Bélier', 'Hambol', 'Iffou', 'Tchologo'],\n    'rendement': [3.1, 4.2, 2.8, 3.6, 2.5, 3.3]})\npage = (Chart(regions, figsize=cm(16, 9))\n        .bar('region', 'rendement')\n        .highlight('Poro')\n        .reference_line('mean', of='rendement')\n        .labels(xlabel='Région', ylabel='Rendement (t/ha)')\n        .title('Rendement du riz par région')\n        .to_html())\napercu(page)\n\n\n\nUne figure à plusieurs panneaux s’exporte de la même façon, avec les infobulles de chaque panneau :\nrng = np.random.default_rng(3)\nmois = pd.DataFrame({'mois': pd.date_range('2024-01-01', periods=12, freq='MS'),\n                     'pluie': [16, 24, 87, 117, 93, 148, 143, 216, 167, 109, 30, 33]})\nparcelles = pd.DataFrame({'azote': rng.uniform(0, 120, 40)})\nparcelles['rendement'] = 3 + 0.02 * parcelles['azote'] + rng.normal(0, 0.4, 40)\n\nfig = Panels(1, 2, figsize=cm(24, 9))\nChart(mois, panel=fig[0]).line('mois', 'pluie').mark_extremes().title('Pluie (mm)')\nChart(parcelles, panel=fig[1]).scatter('azote', 'rendement').title('Réponse à l’azote')\napercu(fig.title('Station de Téné').to_html(), hauteur=380)",
+    "crumbs": [
+      "Documentation",
+      "Mise en forme",
+      "Export interactif (HTML)"
+    ]
+  },
+  {
+    "objectID": "export.html#utilisation",
+    "href": "export.html#utilisation",
+    "title": "Export interactif (HTML)",
+    "section": "Utilisation",
+    "text": "Utilisation\n\n\n\nAppel\nRésultat\n\n\n\n\nchart.to_html('fichier.html')\nÉcrit la page ; renvoie le graphique (chaînage, comme save)\n\n\nchart.to_html()\nRenvoie le code HTML (texte), à intégrer dans un site ou un notebook\n\n\nchart.to_html(title='…')\nTitre de l’onglet du navigateur (défaut : titre du graphique)\n\n\nchart.to_html(tooltips=False)\nSans infobulles (zoom et téléchargement restent)\n\n\npanels.to_html('figure.html')\nToute une figure Panels\n\n\n\nDans un notebook Jupyter, la page s’affiche directement :\nfrom IPython.display import HTML\nHTML(chart.to_html())",
+    "crumbs": [
+      "Documentation",
+      "Mise en forme",
+      "Export interactif (HTML)"
+    ]
+  },
+  {
+    "objectID": "export.html#infobulles",
+    "href": "export.html#infobulles",
+    "title": "Export interactif (HTML)",
+    "section": "Infobulles",
+    "text": "Infobulles\nLes infobulles indiquent la série, puis les valeurs des deux axes, nommées d’après labels(xlabel=…, ylabel=…), avec une virgule décimale. Elles couvrent :\n\nles barres (simples, groupées, horizontales) : catégorie et valeur ;\nles courbes (chaque point) et les nuages de points, dates comprises ;\nles cartes de chaleur (heatmap, pivot_heatmap, mesh…) : ligne, colonne, valeur ;\nles camemberts et anneaux : nom et part en %.\n\nLes autres graphiques (aires, 3D, cartes, diagrammes, nuage de mots…) s’exportent aussi, avec zoom et téléchargement, sans infobulles. Les lignes de référence (reference_line) et les extrêmes signalés (mark_extremes) n’en reçoivent pas : leurs valeurs sont déjà écrites.\n\n\n\n\n\n\nNoteBon à savoir\n\n\n\n\nRendu identique : la page contient le graphique en SVG, produit par le même moteur que save() ; thème, polices, coins arrondis et traduction sont conservés.\nPoids : de 20 à 300 ko selon le graphique ; au-delà de 3 000 points dans une série, celle-ci n’a plus d’infobulles pour garder un fichier léger.\nReproductible : deux exports du même graphique donnent exactement le même fichier.",
+    "crumbs": [
+      "Documentation",
+      "Mise en forme",
+      "Export interactif (HTML)"
     ]
   },
   {
