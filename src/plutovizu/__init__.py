@@ -26,4 +26,4 @@ __all__ = ["Chart", "Panels", "FIGSIZE", "cm", "get_fonts", "load_font", "regist
            "word_counts", "FRENCH_STOPWORDS", "DEFAULT_THEME",
            "CONTEXTS", "DESCRIPTIONS", "MORETHEMES", "SEABORN", "THEMES",
            "get_theme", "list_themes", "set_theme", "theme_context"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

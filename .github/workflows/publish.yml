@@ -1,12 +1,16 @@
-name: Publication PyPI
+name: Publication
 
-# Publie sur PyPI quand un tag de version est poussé :
-#   git tag v0.2.0 && git push origin v0.2.0
-# Le tag doit correspondre à `version` dans pyproject.toml.
+# Quand un tag de version est poussé (git tag v0.2.0 && git push origin v0.2.0) :
+#   1. tests et construction du paquet (le tag doit correspondre à la version de pyproject.toml)
+#   2. publication sur PyPI — seulement si la publication de confiance est configurée
+#   3. release GitHub avec les fichiers du paquet et les notes du CHANGELOG
 #
-# Configuration unique sur PyPI (publication de confiance, sans jeton) :
-#   pypi.org → plutovizu → Settings → Publishing → Add a new publisher (GitHub)
-#   Owner : Mr-KAM · Repository : plutovizu · Workflow : publish.yml · Environment : pypi
+# Publication automatique sur PyPI (optionnelle) :
+#   a) pypi.org → plutovizu → Settings → Publishing → Add a new publisher (GitHub)
+#      Owner : Mr-KAM · Repository : plutovizu · Workflow : publish.yml · Environment : pypi
+#   b) GitHub → Settings → Secrets and variables → Actions → Variables :
+#      PYPI_TRUSTED_PUBLISHING = true
+# Sans cela, publier depuis sa machine avec twine (voir CONTRIBUTING / README), puis pousser le tag.
 
 on:
   push:
@@ -45,6 +49,7 @@ jobs:
   publish:
     name: Publication sur PyPI
     needs: build
+    if: vars.PYPI_TRUSTED_PUBLISHING == 'true'
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -60,17 +65,29 @@ jobs:
 
   release:
     name: Release GitHub
-    needs: publish
+    needs: [build, publish]
+    # après la publication PyPI si elle a lieu ; sinon directement après la construction
+    if: always() && needs.build.result == 'success' && needs.publish.result != 'failure'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/
+      - name: Notes de version (section du CHANGELOG)
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[" v "\\]" { on = 1; next }
+            on && /^## \[/ { exit }
+            on { print }' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then echo "Version $VERSION" > notes.md; fi
+          cat notes.md
       - env:
           GH_TOKEN: ${{ github.token }}
         run: >
           gh release create "$GITHUB_REF_NAME" dist/*
-          --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+          --repo "$GITHUB_REPOSITORY" --title "plutovizu $GITHUB_REF_NAME" --notes-file notes.md

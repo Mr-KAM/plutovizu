@@ -1,6 +1,6 @@
 [project]
 name = "plutovizu"
-version = "0.1.0"
+version = "0.2.0"
 description = "API chaînable autour de matplotlib pour visualiser des DataFrames pandas"
 readme = "README.md"
 license = "MIT"
@@ -76,6 +76,7 @@ include = [
     "src/plutovizu",
     "tests",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE",
     "pyproject.toml",
 ]

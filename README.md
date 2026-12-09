@@ -324,6 +324,8 @@ utilitaires (`save`, `show`…) ; ses graphiques sont rangés par domaine dans
 | `text.py` | analyse qualitative (nuage de mots, Likert…) |
 | `complex.py` | graphiques complexes (Pareto, Marimekko, raincloud…) |
 | `seaborn.py` | graphiques seaborn |
+| `narrative.py` | annotations narratives (highlight, reference_line, message…) |
+| `animation.py` | graphiques animés (animate) |
 
 Un nouveau graphique s'ajoute comme méthode du fichier de son domaine, avec son test :
 `tests/test_smoke.py` échoue si une méthode publique de `Chart` n'est appelée par aucun test.
@@ -335,3 +337,21 @@ uv build           # construit sdist + wheel dans dist/
 uv run python docs/_vignettes.py   # régénère les vignettes de la galerie
 quarto render docs # génère la documentation
 ```
+
+### Publier une version
+
+1. Mettre à jour `version` dans `pyproject.toml` et `__version__` dans
+   `src/plutovizu/__init__.py`, compléter `CHANGELOG.md`, pousser sur `main` (CI verte).
+2. Publier sur PyPI depuis sa machine (jeton d'API dans `~/.pypirc`) :
+
+   ```bash
+   git pull
+   uv build                                   # dist/plutovizu-X.Y.Z.tar.gz et .whl
+   uvx twine check --strict dist/plutovizu-X.Y.Z*
+   uvx twine upload dist/plutovizu-X.Y.Z*
+   ```
+
+3. Pousser le tag : `git tag vX.Y.Z && git push origin vX.Y.Z`. Le workflow
+   `publish.yml` refait les tests et crée la release GitHub avec les notes du CHANGELOG
+   (il publie aussi sur PyPI si la publication de confiance est configurée : voir l'en-tête
+   du workflow).
