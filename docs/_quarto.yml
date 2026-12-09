@@ -65,6 +65,7 @@ website:
           - customization.qmd
           - panels.qmd
           - narration.qmd
+          - export.qmd
           - infographie.qmd
       - section: "Référence"
         contents:

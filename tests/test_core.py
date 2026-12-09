@@ -1,5 +1,6 @@
 """Fonctionnement général de Chart : création, méthodes chaînables, palettes,
 polices, annotations, légendes, coins arrondis, enregistrement et affichage."""
+import io
 import os
 
 import matplotlib
@@ -378,3 +379,14 @@ def test_font_applies_to_existing_texts():
     assert 'Inter' in c.ax.xaxis.label.get_fontfamily()
     c.fig.draw_without_rendering()
     assert 'Inter' in c.ax.get_xticklabels()[0].get_fontfamily()
+
+
+@pytest.mark.parametrize('size', [None, (3.4, 3.4)])
+def test_wide_legend_never_squashes_the_chart(size):
+    """Une légende plus large que la figure ne doit pas écraser le graphique (bug corrigé :
+    radial_bar, likert, critical_path, exchange_complex tombaient à moins de 1 % de largeur)."""
+    av = pd.DataFrame({'activite': ['Formation', 'Distribution des semences', 'Suivi des parcelles'],
+                       'pct': [85, 60, 35]})
+    c = Chart(av, figsize=size).radial_bar('pct', labels='activite')
+    c.save(io.BytesIO(), dpi=40)
+    assert c.ax.get_position().width > 0.3

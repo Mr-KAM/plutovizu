@@ -3,6 +3,10 @@ import matplotlib
 
 matplotlib.use('Agg')  # pas de fenêtre GUI pendant les tests
 
+import os
+import pathlib
+import warnings
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -141,3 +145,22 @@ def classement():
 def stations_emb():
     return pd.DataFrame({'station': ['A', 'B', 'C'], 'P': [650, 290, 45],
                          'M': [30.5, 34.5, 41.0], 'm': [8.0, -0.5, 5.5]})
+
+
+DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
+
+
+@pytest.fixture(scope='session')
+def catalogue():
+    pytest.importorskip('geopandas')
+    if not (DOCS / '_vignettes.py').exists():
+        pytest.skip('docs/ absent (paquet source)')
+    import runpy
+    cwd = os.getcwd()
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore')
+            ns = runpy.run_path(str(DOCS / '_vignettes.py'), run_name='vignettes_test')
+    finally:
+        os.chdir(cwd)
+    return ns['CATALOGUE']

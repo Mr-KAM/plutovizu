@@ -276,8 +276,9 @@ class NarrativeMixin:
         lines = [ln for ln in self.ax.get_lines() if not ln.get_label().startswith('_')
                  and (wanted is None or ln.get_label() in wanted)]
         for line in lines:
-            x = np.asarray(line.get_xdata(), dtype=object)
-            y = np.asarray(line.get_ydata(), float)
+            # coordonnées numériques de l'axe : dates, catégories et nombres traités pareil
+            x = np.asarray(line.convert_xunits(line.get_xdata()), float)
+            y = np.asarray(line.convert_yunits(line.get_ydata()), float)
             if not len(y) or np.all(np.isnan(y)):
                 continue
             for kind in kinds:

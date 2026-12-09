@@ -150,6 +150,17 @@ def test_mark_extremes_line_max(series):
     assert len(ring) == 1 and ring[0].get_xdata()[0] == 2019
 
 
+def test_mark_extremes_on_dates_and_categories():
+    d = pd.DataFrame({'mois': pd.date_range('2024-01-01', periods=4, freq='MS'),
+                      'pluie': [16, 87, 216, 30], 'nom': ['jan', 'fév', 'mar', 'avr']})
+    c = Chart(d).line('mois', 'pluie').mark_extremes('both')
+    c.save(io.BytesIO(), dpi=20)
+    assert sorted(_texts(c)) == ['16', '216']
+    c = Chart(d).line('nom', 'pluie').mark_extremes()
+    c.save(io.BytesIO(), dpi=20)
+    assert _texts(c) == ['216']
+
+
 def test_mark_extremes_both_and_series_filter(series):
     c = Chart(series).line('annee', ['riz', 'mais']).mark_extremes('both', series='mais')
     assert sorted(_texts(c)) == ['1,8', '2,2']

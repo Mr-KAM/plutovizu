@@ -243,6 +243,31 @@ class Panels:
         plt.close(self.fig)
         _restore()
 
+    def to_html(self, filename: Optional[str] = None, title: Optional[str] = None,
+                tooltips: bool = True):
+        """
+        EN: Interactive web page of the whole figure (see Chart.to_html): SVG, tooltips on
+            the data of every panel, zoom, pan, SVG/PNG download. Returns self with a
+            filename, else the HTML.
+        FR: Page web interactive de toute la figure (voir Chart.to_html) : SVG, infobulles sur
+            les données de chaque panneau, zoom, déplacement, téléchargement SVG/PNG.
+            Renvoie self avec un nom de fichier, sinon le code HTML.
+
+        Example / Exemple:
+            panels.to_html('figure_1.html')
+        """
+        from ._html import figure_to_html, keep_wedges
+        keep_wedges([ax for chart in self.charts for ax in chart.fig.axes])
+        self._finalize()
+        name = title or (self.fig._suptitle.get_text() if self.fig._suptitle else None)
+        axes = [ax for chart in self.charts for ax in chart.fig.axes]
+        page = figure_to_html(self.fig, axes, title=name, tooltips=tooltips)
+        if filename is None:
+            return page
+        with open(filename, 'w', encoding='utf-8') as fh:
+            fh.write(page)
+        return self
+
     def get_figure(self):
         """EN/FR: La figure matplotlib (Figure) qui contient les panneaux."""
         return self.fig

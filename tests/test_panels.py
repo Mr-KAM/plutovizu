@@ -1,7 +1,5 @@
 """Composition de figures : Panels et Chart(panel=…)."""
 import io
-import os
-import pathlib
 import warnings
 
 import matplotlib.pyplot as plt
@@ -12,8 +10,6 @@ from matplotlib.figure import SubFigure
 from PIL import Image
 
 from plutovizu import Chart, Panels, cm
-
-DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
 
 
 @pytest.fixture
@@ -256,22 +252,6 @@ def test_figure_level_charts_refused_in_panel(df, method, kwargs):
 # ── chaque graphique de la galerie dans un panneau ───────────────────────────
 
 FIGURE_LEVEL = {'relplot', 'displot', 'catplot', 'lmplot', 'jointplot', 'pairplot', 'clustermap'}
-
-
-@pytest.fixture(scope='module')
-def catalogue():
-    pytest.importorskip('geopandas')
-    if not (DOCS / '_vignettes.py').exists():
-        pytest.skip('docs/ absent (paquet source)')
-    import runpy
-    cwd = os.getcwd()
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter('ignore')
-            ns = runpy.run_path(str(DOCS / '_vignettes.py'), run_name='vignettes_test')
-    finally:
-        os.chdir(cwd)
-    return ns['CATALOGUE']
 
 
 def test_every_gallery_chart_in_a_panel(catalogue):

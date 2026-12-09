@@ -1,0 +1,109 @@
+---
+title: "Export interactif (HTML)"
+---
+
+```{python}
+#| include: false
+import html
+import numpy as np
+import pandas as pd
+from plutovizu import Chart, Panels, cm, set_theme
+
+set_theme('editorial')   # thème par défaut de la documentation
+
+
+def apercu(page, hauteur=430):
+    """Insère une page to_html() dans la documentation (HTML brut, cellule « asis »)."""
+    print(f'<iframe srcdoc="{html.escape(page)}" style="width:100%;height:{hauteur}px;'
+          'border:1px solid #e5e7eb;border-radius:8px"></iframe>')
+```
+
+`to_html()` transforme un graphique en **page web interactive** : le lecteur survole une
+barre ou un point pour lire sa valeur, zoome à la molette, se déplace en faisant glisser,
+revient à la vue d'origine par un double-clic, et télécharge l'image en SVG ou en PNG.
+
+```python
+from plutovizu import Chart
+
+Chart(df).bar('region', 'rendement').title('Rendements').to_html('rendements.html')
+```
+
+La page est **autonome** : un seul fichier, sans connexion ni bibliothèque à installer. Elle
+s'ouvre dans n'importe quel navigateur, s'envoie par courriel, se dépose sur un site ou une
+plateforme de formation. Le graphique y est dessiné exactement comme avec `save()`.
+
+## Essayez
+
+Survolez les barres et les points, zoomez, faites glisser, double-cliquez :
+
+```{python}
+#| output: asis
+regions = pd.DataFrame({
+    'region': ['Gbêkê', 'Poro', 'Bélier', 'Hambol', 'Iffou', 'Tchologo'],
+    'rendement': [3.1, 4.2, 2.8, 3.6, 2.5, 3.3]})
+page = (Chart(regions, figsize=cm(16, 9))
+        .bar('region', 'rendement')
+        .highlight('Poro')
+        .reference_line('mean', of='rendement')
+        .labels(xlabel='Région', ylabel='Rendement (t/ha)')
+        .title('Rendement du riz par région')
+        .to_html())
+apercu(page)
+```
+
+Une figure à plusieurs panneaux s'exporte de la même façon, avec les infobulles de chaque
+panneau :
+
+```{python}
+#| output: asis
+rng = np.random.default_rng(3)
+mois = pd.DataFrame({'mois': pd.date_range('2024-01-01', periods=12, freq='MS'),
+                     'pluie': [16, 24, 87, 117, 93, 148, 143, 216, 167, 109, 30, 33]})
+parcelles = pd.DataFrame({'azote': rng.uniform(0, 120, 40)})
+parcelles['rendement'] = 3 + 0.02 * parcelles['azote'] + rng.normal(0, 0.4, 40)
+
+fig = Panels(1, 2, figsize=cm(24, 9))
+Chart(mois, panel=fig[0]).line('mois', 'pluie').mark_extremes().title('Pluie (mm)')
+Chart(parcelles, panel=fig[1]).scatter('azote', 'rendement').title('Réponse à l’azote')
+apercu(fig.title('Station de Téné').to_html(), hauteur=380)
+```
+
+## Utilisation
+
+| Appel | Résultat |
+|---|---|
+| `chart.to_html('fichier.html')` | Écrit la page ; renvoie le graphique (chaînage, comme `save`) |
+| `chart.to_html()` | Renvoie le code HTML (texte), à intégrer dans un site ou un notebook |
+| `chart.to_html(title='…')` | Titre de l'onglet du navigateur (défaut : titre du graphique) |
+| `chart.to_html(tooltips=False)` | Sans infobulles (zoom et téléchargement restent) |
+| `panels.to_html('figure.html')` | Toute une figure [Panels](panels.qmd) |
+
+Dans un notebook Jupyter, la page s'affiche directement :
+
+```python
+from IPython.display import HTML
+HTML(chart.to_html())
+```
+
+## Infobulles
+
+Les infobulles indiquent la série, puis les valeurs des deux axes, nommées d'après
+`labels(xlabel=…, ylabel=…)`, avec une virgule décimale. Elles couvrent :
+
+- les **barres** (simples, groupées, horizontales) : catégorie et valeur ;
+- les **courbes** (chaque point) et les **nuages de points**, dates comprises ;
+- les **cartes de chaleur** (`heatmap`, `pivot_heatmap`, `mesh`…) : ligne, colonne, valeur ;
+- les **camemberts et anneaux** : nom et part en %.
+
+Les autres graphiques (aires, 3D, cartes, diagrammes, nuage de mots…) s'exportent aussi, avec
+zoom et téléchargement, sans infobulles. Les lignes de référence (`reference_line`) et les
+extrêmes signalés (`mark_extremes`) n'en reçoivent pas : leurs valeurs sont déjà écrites.
+
+::: {.callout-note}
+## Bon à savoir
+- **Rendu identique** : la page contient le graphique en SVG, produit par le même moteur que
+  `save()` ; thème, polices, coins arrondis et traduction sont conservés.
+- **Poids** : de 20 à 300 ko selon le graphique ; au-delà de 3 000 points dans une série,
+  celle-ci n'a plus d'infobulles pour garder un fichier léger.
+- **Reproductible** : deux exports du même graphique donnent exactement le même fichier.
+:::

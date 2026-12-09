@@ -149,6 +149,16 @@ Cinq méthodes à chaîner après un graphique guident le regard :
 Chart(df).line('annee', ['riz', 'mais']).reference_band(2, 2.5, 'Objectif').mark_extremes('both')
 ```
 
+## Export interactif
+
+`to_html()` produit une page web autonome (un seul fichier, sans connexion) : infobulles sur
+les barres, points et cases, zoom à la molette, déplacement, téléchargement SVG/PNG.
+
+```python
+Chart(df).bar('region', 'rendement').title('Rendements').to_html('rendements.html')
+fig.to_html('figure_1.html')                     # une figure Panels entière
+```
+
 ## Thèmes
 
 Quinze thèmes maison pour sortir du style matplotlib classique :

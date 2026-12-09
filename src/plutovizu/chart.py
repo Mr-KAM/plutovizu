@@ -1290,8 +1290,11 @@ class Chart(BasicChartsMixin,
 
         def overlaps(leg):  # sur un axe, ou coupée par le bord droit de la figure
             lb = leg.get_window_extent(renderer).padded(-1)   # 1 px de tolérance
-            return (any(lb.overlaps(a.get_window_extent(renderer)) for a in axes)
-                    or lb.x1 > self.fig.bbox.x1)
+            if any(lb.overlaps(a.get_window_extent(renderer)) for a in axes):
+                return True
+            # Seulement coupée à droite : inutile de la déplacer si elle est plus large que la
+            # figure (elle n'y tiendrait pas ; savefig(bbox_inches='tight') l'englobe).
+            return lb.x1 > self.fig.bbox.x1 and lb.width < 0.9 * self.fig.bbox.width
 
         moved = [a for a in axes if a.get_legend() and a.get_legend().get_visible()
                  and overlaps(a.get_legend())]
@@ -1329,12 +1332,14 @@ class Chart(BasicChartsMixin,
         place()
         # Axes à proportions fixes (polaire, 3D…) : tight_layout ne libère pas toujours assez
         # de place à droite ; on resserre alors tous les axes jusqu'à ce que la légende tienne.
+        shrunk = 1.0                                       # rétrécissement cumulé, plafonné
         for _ in range(4):
             over = max(a.get_legend().get_window_extent(renderer).x1 for a in moved) \
                 - self.fig.bbox.x1 + 2
-            if over <= 0:
+            if over <= 0 or shrunk <= 0.3:
                 break
-            k = max(0.3, 1 - over / self.fig.bbox.width)
+            k = max(0.3 / shrunk, 1 - over / self.fig.bbox.width)
+            shrunk *= k
             for a in axes:
                 b = a.get_position(original=True)
                 a.set_position([b.x0 * k, b.y0, b.width * k, b.height])
@@ -1605,6 +1610,48 @@ class Chart(BasicChartsMixin,
             plt.show()
         plt.close(self._root)
         _restore()
+
+    def to_html(self, filename: Optional[str] = None, title: Optional[str] = None,
+                tooltips: bool = True):
+        """
+        EN: Interactive web page: the chart as SVG (same look as save()), with tooltips on
+            the data (bars, points, line vertices), zoom (wheel), pan (drag), reset and
+            SVG/PNG download. Self-contained: no internet, no extra package.
+        FR: Page web interactive : le graphique en SVG (même rendu que save()), avec des
+            infobulles sur les données (barres, points, sommets des courbes), zoom (molette),
+            déplacement (glisser), retour à la vue d'origine et téléchargement SVG/PNG.
+            Autonome : sans connexion ni paquet supplémentaire.
+
+        Args:
+            filename (str, optional):
+                EN: .html file to write; then returns self (chaining). Without it, returns
+                    the page as a string (to embed in a site or a notebook).
+                FR: Fichier .html à écrire ; renvoie alors self (chaînage). Sans lui,
+                    renvoie la page (texte) à intégrer dans un site ou un notebook.
+            title (str, optional): EN/FR: Titre de la page (défaut : titre du graphique).
+            tooltips (bool): EN/FR: Infobulles sur les données (défaut True).
+
+        Returns / Retourne:
+            Chart | str: EN/FR: self avec filename, sinon le code HTML.
+
+        Example / Exemple:
+            Chart(df).bar('region', 'rendement').title('Rendements').to_html('rendements.html')
+            page = Chart(df).line('mois', 'pluie').to_html()
+        """
+        if self._panels_owner is not None:      # dans un panneau : toute la figure Panels
+            out = self._panels_owner.to_html(filename, title=title, tooltips=tooltips)
+            return self if filename else out
+        from ._html import figure_to_html, keep_wedges
+        keep_wedges(self.fig.axes)                # avant l'arrondi, qui remplace les secteurs
+        self._finalize()
+        name = title or next((self.ax.get_title(loc=loc) for loc in ('left', 'center', 'right')
+                              if self.ax.get_title(loc=loc)), None)
+        page = figure_to_html(self._root, list(self.fig.axes), title=name, tooltips=tooltips)
+        if filename is None:
+            return page
+        with open(filename, 'w', encoding='utf-8') as fh:
+            fh.write(page)
+        return self
 
     def get_figure(self) -> Tuple[plt.Figure, plt.Axes]:
         """

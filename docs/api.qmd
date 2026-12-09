@@ -105,6 +105,22 @@ chart = Chart(df, panel=fig[0])              # dans un panneau de Panels
 
 ---
 
+## Export interactif
+
+### `to_html(filename=None, title=None, tooltips=True)`
+
+Page web autonome : le graphique en SVG (même rendu que `save()`), infobulles sur les données,
+zoom, déplacement, téléchargement SVG/PNG. Avec `filename`, écrit le fichier et renvoie le
+graphique ; sans, renvoie le code HTML. Existe aussi sur `Panels`.
+Détails : [Export interactif](export.qmd).
+
+```python
+Chart(df).bar('region', 'rendement').to_html('rendements.html')
+page = Chart(df).line('mois', 'pluie').to_html()
+```
+
+---
+
 ## Classe `Panels`
 
 ```python
