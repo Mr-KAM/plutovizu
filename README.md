@@ -116,6 +116,26 @@ Liste complète des 121 graphiques dans la [galerie](https://mr-kam.github.io/pl
 chaque graphique y a sa fiche : description, cas d'usage, structure du DataFrame attendu et
 paramètres, avant l'exemple.
 
+## Figures à plusieurs panneaux
+
+`Panels` réunit plusieurs graphiques dans une même figure, avec des lettres A, B, C… :
+
+```python
+from plutovizu import Chart, Panels, cm
+
+fig = Panels(2, 2, figsize=cm(24, 18))                  # grille 2 × 2
+Chart(climat, panel=fig[0]).ombrothermic('mois', 'temp', 'pluie')
+Chart(essai, panel=fig[1]).mean_bar('variete', 'rendement', letters=True)
+Chart(essai, panel=fig[2]).regression('dose', 'rendement')
+Chart(sols, panel=fig[3]).soil_texture('sable', 'limon', 'argile')
+fig.title('Figure 1. Station de Téné').save('figure_1.png')
+
+fig = Panels(mosaic='AB;AC', labels='(a)')               # A sur toute la hauteur
+```
+
+Chaque panneau reçoit un `Chart` ordinaire ; sans `panel=`, rien ne change. Détails dans la
+[documentation](https://mr-kam.github.io/plutovizu/panels.html).
+
 ## Thèmes
 
 Quinze thèmes maison pour sortir du style matplotlib classique :

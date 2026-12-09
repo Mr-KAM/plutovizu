@@ -59,7 +59,7 @@ class TextMixin:
             raise ValueError("Indiquer text= (texte libre) ou words= et weights= (fréquences)")
         if not freqs:
             raise ValueError("Aucun mot à afficher après filtrage des mots vides")
-        w_in, h_in = self.fig.get_size_inches() * self.ax.get_position().size
+        w_in, h_in = self._size_inches() * self.ax.get_position().size
         width, height = int(w_in * 100), int(h_in * 100)
         mask = None
         if shape == 'circle':

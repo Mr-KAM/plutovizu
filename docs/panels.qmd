@@ -1,0 +1,103 @@
+---
+title: "Figures à plusieurs panneaux"
+---
+
+```{python}
+#| include: false
+import numpy as np
+import pandas as pd
+from plutovizu import Chart, Panels, cm, set_theme
+
+set_theme('editorial')   # thème par défaut de la documentation
+```
+
+Un article, un mémoire ou un rapport réunit souvent plusieurs graphiques dans une même
+figure, repérés par des lettres : **A**, **B**, **C**… `Panels` découpe une figure en
+panneaux ; chaque panneau reçoit un `Chart` ordinaire grâce à `panel=`.
+
+```python
+from plutovizu import Chart, Panels, cm
+
+fig = Panels(1, 2, figsize=cm(24, 10))          # 1 ligne, 2 colonnes
+Chart(climat, panel=fig[0]).ombrothermic('mois', 'temp', 'pluie')
+Chart(essai, panel=fig[1]).mean_bar('variete', 'rendement', letters=True)
+fig.save('figure_1.png')                        # toute la figure, 400 dpi
+```
+
+Tout le reste ne change pas : chaque graphique se chaîne comme d'habitude (`title`, `labels`,
+`set_colors`, `rounded`, `translate`…), y compris les graphiques à axe polaire ou 3D, les
+barres de couleur et les graphiques à plusieurs axes (`soil_properties`) : chacun reste
+dans son panneau.
+
+## Grille
+
+```{python}
+#| fig-cap: "Une grille 2 × 2 : lettres, titre général et source"
+rng = np.random.default_rng(2)
+climat = pd.DataFrame({
+    'mois': list('JFMAMJJASOND'),
+    'temp': [24.1, 26.1, 26.6, 26.5, 26.1, 25.0, 23.9, 23.9, 24.3, 24.8, 24.9, 23.7],
+    'pluie': [16, 24, 87, 117, 93, 148, 143, 216, 167, 109, 30, 33]})
+essai = pd.DataFrame({
+    'variete': np.repeat(['Bouaké 189', 'WITA 9', 'Nerica 1'], 12),
+    'dose': np.tile([0, 40, 80, 120], 9),
+    'rendement': rng.normal(4, 0.4, 36) + np.tile([0, 0.6, 1.0, 1.1], 9)
+                 + np.repeat([0, 0.5, -0.3], 12)})
+sols = pd.DataFrame({'sable': [62, 45, 25, 70, 38], 'limon': [23, 35, 30, 18, 40],
+                     'argile': [15, 20, 45, 12, 22]})
+
+fig = Panels(2, 2, figsize=cm(24, 18))
+Chart(climat, panel=fig[0]).ombrothermic('mois', 'temp', 'pluie').title('Climat')
+Chart(essai, panel=fig[1]).mean_bar('variete', 'rendement', letters=True).title('Rendement')
+Chart(essai, panel=fig[2]).regression('dose', 'rendement', order=2).title('Réponse à l’azote')
+Chart(sols, panel=fig[3]).soil_texture('sable', 'limon', 'argile').title('Textures')
+fig.title('Figure 1. Station de Téné').caption('Données simulées')
+fig.show()
+```
+
+Un panneau se désigne par sa position (`fig[0]`, `fig[-1]`) ou par sa ligne et sa colonne
+(`fig[1, 0]`). Par défaut, chaque panneau est aussi grand qu'un graphique seul
+(16 × 10 cm) ; `figsize` fixe la taille de **toute** la figure.
+
+## Mosaïque
+
+Pour des panneaux de tailles différentes, `mosaic` décrit la disposition en lettres, ligne
+par ligne, les lignes séparées par `;`. Une lettre répétée agrandit son panneau ; `.` laisse
+une case vide. Les panneaux se désignent alors par leur lettre :
+
+```{python}
+#| fig-cap: "Mosaïque 'AB;AC' : A occupe toute la hauteur, lettres au format (a)"
+fig = Panels(mosaic='AB;AC', figsize=cm(24, 16), labels='(a)')
+Chart(climat, panel=fig['A']).walter_lieth('mois', 'temp', 'pluie')
+Chart(essai, panel=fig['B']).boxplot(['rendement']).title('Rendements')
+Chart(sols, panel=fig['C']).soil_texture('sable', 'limon', 'argile')
+fig.show()
+```
+
+## Options
+
+| Paramètre | Défaut | Rôle |
+|---|---|---|
+| `nrows`, `ncols` | `1`, `2` | Taille de la grille |
+| `mosaic` | `None` | Disposition en lettres : `'AB;AC'`, `'AAB;CDB'`, `'A.;BB'` |
+| `figsize` | 16 × 10 cm par panneau | Taille de toute la figure (`cm()` pour des centimètres) |
+| `dpi` | thème | Résolution (400 par défaut pour `save()`) |
+| `labels` | `'A'` | Style des lettres : `'A'`, `'a'`, `'(a)'`, `'(A)'`, `'A.'`, `'a)'`… ; `None` : aucune |
+| `label_size` | 1,4 × le texte | Taille des lettres |
+| `width_ratios`, `height_ratios` | égales | Largeurs des colonnes, hauteurs des lignes : `width_ratios=[2, 1]` |
+| `wspace`, `hspace` | automatique | Espace entre colonnes, entre lignes |
+
+Méthodes : `title(texte)` (titre général), `caption(texte)` (note ou source sous la figure),
+`save(fichier)` et `show()` pour toute la figure. `fig.charts` liste les graphiques dessinés.
+
+::: {.callout-note}
+## Bon à savoir
+- **Un graphique par panneau.** Un deuxième `Chart` sur le même panneau lève une erreur.
+- **`save()` ou `show()` d'un graphique** d'un panneau enregistre ou affiche toute la figure.
+- **Lettres** : seuls les panneaux dessinés reçoivent une lettre ; les panneaux vides sont
+  masqués. Avec une mosaïque, la lettre est celle de la mosaïque.
+- **Grilles seaborn** (`relplot`, `displot`, `catplot`, `lmplot`, `jointplot`, `pairplot`,
+  `clustermap`) : elles créent leur propre figure et ne peuvent pas aller dans un panneau.
+- `figsize` passé à un `Chart` dans un panneau est ignoré (avec un avertissement) : la
+  taille vient de `Panels`.
+:::

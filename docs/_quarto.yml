@@ -63,6 +63,7 @@ website:
         contents:
           - themes.qmd
           - customization.qmd
+          - panels.qmd
           - infographie.qmd
       - section: "Référence"
         contents:

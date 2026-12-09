@@ -106,7 +106,7 @@ class Chart(BasicChartsMixin,
                                    'exchange_complex'})
 
     def __init__(self, data: pd.DataFrame, figsize: Optional[Tuple[float, float]] = None,
-                 theme: Optional[str] = None, dpi: Optional[float] = None):
+                 theme: Optional[str] = None, dpi: Optional[float] = None, panel=None):
         """
         EN: Initialise a Chart from a pandas DataFrame.
         FR: Initialise un Chart à partir d'un DataFrame pandas.
@@ -134,6 +134,13 @@ class Chart(BasicChartsMixin,
                     Default: the theme's (figure.dpi for display, 400 for save()).
                 FR: Résolution (points par pouce) à l'affichage et, par défaut, pour save().
                     Défaut : celle du thème (figure.dpi à l'affichage, 400 pour save()).
+            panel (optional):
+                EN: A panel of a Panels figure (panels[0], panels['A']…) or any matplotlib
+                    SubFigure: the chart is drawn there instead of in its own figure;
+                    figsize and dpi then come from the Panels figure.
+                FR: Un panneau d'une figure Panels (panels[0], panels['A']…) ou toute
+                    SubFigure matplotlib : le graphique y est dessiné au lieu d'avoir sa propre
+                    figure ; figsize et dpi viennent alors de la figure Panels.
 
         Returns / Retourne:
             Chart: EN: The Chart instance (for chaining). / FR: L'instance Chart (pour le chaînage).
@@ -142,6 +149,7 @@ class Chart(BasicChartsMixin,
             chart = Chart(df)
             chart = Chart(df, figsize=(14, 8), theme='pluto')
             chart = Chart(df, figsize=cm(24, 12), dpi=200)
+            panels = Panels(1, 2); Chart(df, panel=panels[0]).line('date', 'ventes')
         """
         _restore()   # défait le thème local du graphique précédent
         if theme is not None:
@@ -149,7 +157,11 @@ class Chart(BasicChartsMixin,
         self.data = data
         self._figsize = figsize    # None : taille par défaut (FIGSIZE, height/aspect pour seaborn)
         self._dpi = dpi
-        self.fig, self.ax = plt.subplots(figsize=figsize or FIGSIZE, dpi=dpi)
+        self._panels_owner = None                 # figure Panels qui contient ce graphique
+        if panel is None:
+            self.fig, self.ax = plt.subplots(figsize=figsize or FIGSIZE, dpi=dpi)
+        else:
+            self._attach_to_panel(panel, theme)
         self.chart_type = None
         self.custom_palettes = {}
         self.current_palette = None
@@ -157,6 +169,53 @@ class Chart(BasicChartsMixin,
         self._round_radius = Chart.default_round   # coins arrondis par défaut (voir rounded)
         self._round_explicit = False
         self._lang = None                         # langue choisie par translate()
+
+    # ──────────────────────────────────────── Panels / Panneaux
+
+    def _attach_to_panel(self, panel, theme: Optional[str]) -> None:
+        """Dessine ce graphique dans une sous-figure (panneau d'une figure Panels)."""
+        from matplotlib.figure import SubFigure
+        if not isinstance(panel, SubFigure):
+            raise TypeError("panel= attend un panneau de Panels (panels[0], panels['A']…) "
+                            "ou une SubFigure matplotlib")
+        owner = getattr(panel, '_plutovizu_panels', None)
+        if owner is not None and panel in owner._used:
+            raise ValueError('Ce panneau contient déjà un graphique : un Chart par panneau')
+        if self._figsize is not None:
+            warnings.warn('figsize est ignoré dans un panneau : la taille vient de Panels',
+                          stacklevel=3)
+        self.fig = panel
+        if theme is not None:                     # fond du panneau aux couleurs du thème local
+            self.fig.set_facecolor(plt.rcParams['figure.facecolor'])
+        self.ax = self.fig.add_subplot()
+        self._panels_owner = owner
+        if owner is not None:
+            owner._register(panel, self)
+
+    @property
+    def _root(self):
+        """Figure racine : la figure du graphique, ou celle qui contient son panneau."""
+        return self.fig.get_figure(root=True)
+
+    @property
+    def _in_panel(self) -> bool:
+        return self.fig is not self._root
+
+    def _size_inches(self) -> np.ndarray:
+        """Largeur et hauteur (pouces) de la figure du graphique, ou de son panneau."""
+        if not self._in_panel:
+            return self.fig.get_size_inches()
+        return np.asarray(self.fig.bbox.size) / self.fig.dpi
+
+    def _no_panel(self, what: str) -> None:
+        if self._in_panel:
+            raise ValueError(f'{what} crée sa propre figure : impossible dans un panneau de Panels')
+
+    def _finalize(self) -> None:
+        """Dernières retouches avant affichage ou enregistrement."""
+        self._apply_translation()   # avant la mise en page : la longueur des textes change
+        self._legends_outside()
+        self._apply_rounding()
 
     # ──────────────────────────────────────── Appearance / Apparence
 
@@ -1251,6 +1310,14 @@ class Chart(BasicChartsMixin,
                                        transform=a.transAxes)
 
         place()
+        if self._in_panel:
+            # Panels (constrained) refait la mise en page en tenant compte de la légende :
+            # les axes bougent, on recale la légende jusqu'à stabilité.
+            for _ in range(3):
+                self._root.draw_without_rendering()
+                renderer = self.fig._get_renderer()
+                place()
+            return
         if isinstance(self.fig.get_layout_engine(), ConstrainedLayoutEngine):
             return                                         # constrained : place réservée au tracé
         with warnings.catch_warnings():
@@ -1353,6 +1420,10 @@ class Chart(BasicChartsMixin,
         """
         plt.style.use(style)
         # La figure a été créée avant le style : on la reconstruit (vide) pour qu'il s'applique
+        if self._in_panel:
+            self.fig.clear()
+            self.ax = self.fig.add_subplot()
+            return self
         size = self.fig.get_size_inches()
         plt.close(self.fig)
         self.fig, self.ax = plt.subplots(figsize=size, dpi=self._dpi)
@@ -1422,7 +1493,7 @@ class Chart(BasicChartsMixin,
             return translations.online(s, lang, source)
 
         arabic = ['DejaVu Sans'] if lang == 'ar' else []   # police de secours : glyphes arabes
-        self.fig.draw_without_rendering()                  # graduations à jour
+        self._root.draw_without_rendering()                # graduations à jour
         for ax in self.fig.axes:
             for axis in [ax.xaxis, ax.yaxis] + ([ax.zaxis] if hasattr(ax, 'zaxis') else []):
                 fmt = axis.get_major_formatter()
@@ -1465,6 +1536,8 @@ class Chart(BasicChartsMixin,
                     warnings.simplefilter('ignore')
                     self.sns_grid.tight_layout()
             return self
+        if self._in_panel:
+            return self                         # Panels gère la mise en page (constrained)
         self.fig.tight_layout()
         return self
 
@@ -1496,11 +1569,12 @@ class Chart(BasicChartsMixin,
         Example / Exemple:
             chart.line('date', 'ventes').tight_layout().save('rapport.pdf', format='pdf')
         """
-        self._apply_translation()   # avant la mise en page : la longueur des textes change
-        self._legends_outside()
-        self._apply_rounding()
-        self.fig.savefig(filename, dpi=dpi or self._dpi or 400, bbox_inches=bbox_inches, format=format,
-                         facecolor=self.fig.get_facecolor())   # garde background()
+        if self._panels_owner is not None:      # dans un panneau : toute la figure Panels
+            self._panels_owner.save(filename, dpi=dpi, bbox_inches=bbox_inches, format=format)
+            return self
+        self._finalize()
+        self._root.savefig(filename, dpi=dpi or self._dpi or 400, bbox_inches=bbox_inches,
+                           format=format, facecolor=self._root.get_facecolor())   # garde background()
         return self
 
     def show(self) -> None:
@@ -1516,17 +1590,18 @@ class Chart(BasicChartsMixin,
         Example / Exemple:
             chart.line('date', 'ventes').tight_layout().show()
         """
-        self._apply_translation()   # avant la mise en page : la longueur des textes change
-        self._legends_outside()
-        self._apply_rounding()
+        if self._panels_owner is not None:      # dans un panneau : toute la figure Panels
+            self._panels_owner.show()
+            return
+        self._finalize()
         if 'inline' in matplotlib.get_backend():
             from IPython.display import display  # backend inline ⇒ IPython présent
-            display(self.fig)
+            display(self._root)
         else:
             # ponytail: en script (fenêtre GUI), plt.show() affiche aussi les autres
             # figures encore ouvertes ; les fermer (show/plt.close) si ça gêne.
             plt.show()
-        plt.close(self.fig)
+        plt.close(self._root)
         _restore()
 
     def get_figure(self) -> Tuple[plt.Figure, plt.Axes]:

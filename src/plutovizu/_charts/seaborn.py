@@ -44,6 +44,7 @@ class SeabornMixin:
         self.chart_type = f'seaborn.{name}'
         kwargs.setdefault('data', self.data)
         if name in self._SNS_FIGURE_LEVEL:
+            self._no_panel(name)
             # Taille : un figsize explicite (méthode, sinon Chart) l'emporte sur height/aspect
             if name == 'clustermap':
                 size = None

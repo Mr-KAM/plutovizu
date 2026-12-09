@@ -431,6 +431,10 @@ class DiagramsMixin:
                                                      patchA=texts[a].get_bbox_patch(),
                                                      patchB=texts[b].get_bbox_patch(),
                                                      connectionstyle=(back_style if curved else 'arc3')))
+            # Les boîtes délimitent le dessin ; les flèches (et leurs étiquettes, placées sur
+            # elles) restent hors du calcul de mise en page, où leur position n'est pas encore
+            # fixée (sinon la mise en page « constrained » de Panels s'effondre).
+            arrow.set_in_layout(False)
             if lab is not None and str(lab) not in ('', 'nan'):
                 # Au milieu de la flèche ; courbe : au sommet, du côté où elle se bombe
                 (xa, ya), (xb, yb) = xy[a], xy[b]
@@ -439,7 +443,8 @@ class DiagramsMixin:
                 self.ax.annotate(str(lab), xy=(0.5 + 0.5 * nx / norm, 0.5 + 0.5 * ny / norm),
                                  xycoords=arrow.arrow_patch, ha='center', va='center',
                                  fontsize=fs * 0.85, zorder=5, color=ink,
-                                 bbox=dict(boxstyle='round,pad=0.2', facecolor=bg, edgecolor='none'))
+                                 bbox=dict(boxstyle='round,pad=0.2', facecolor=bg, edgecolor='none')
+                                 ).set_in_layout(False)
         xs, ys = zip(*xy.values())
         self.ax.set_xlim(min(xs) - 0.7, max(xs) + 0.7)
         self.ax.set_ylim(min(ys) - 0.6, max(ys) + 0.6)

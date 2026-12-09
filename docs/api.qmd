@@ -60,11 +60,11 @@ set_theme({**get_theme('pluto'), 'axes.titlesize': 20})
 
 ## Classe `Chart`
 
-### `__init__(data, figsize, theme, dpi)`
+### `__init__(data, figsize, theme, dpi, panel)`
 
 ```python
 Chart(data: pd.DataFrame, figsize: Optional[Tuple[float, float]] = None,   # 16 × 10 cm
-      theme: Optional[str] = None, dpi: Optional[float] = None)
+      theme: Optional[str] = None, dpi: Optional[float] = None, panel=None)
 ```
 
 | Paramètre | Type | Défaut | Description |
@@ -73,11 +73,35 @@ Chart(data: pd.DataFrame, figsize: Optional[Tuple[float, float]] = None,   # 16 
 | `figsize` | `Tuple[float, float]` | `FIGSIZE` (16 × 10 cm) | Largeur × hauteur en pouces ; `cm(largeur, hauteur)` convertit des centimètres. S'applique aussi aux grilles seaborn |
 | `theme` | `str` | `None` | Thème de ce seul graphique (`font()` compris) ; le précédent revient au `show()` ou au `Chart` suivant. `set_theme()` change tous les graphiques |
 | `dpi` | `float` | `None` | Résolution à l'affichage, et par défaut de `save()` (sinon : thème à l'écran, 400 à l'export) |
+| `panel` | panneau | `None` | Panneau d'une figure `Panels` (`fig[0]`, `fig['A']`) où dessiner ce graphique ; voir [Figures à plusieurs panneaux](panels.qmd) |
 
 ```python
 chart = Chart(df)
 chart = Chart(df, figsize=(14, 8), theme='pluto')
 chart = Chart(df, figsize=cm(24, 12), dpi=200)
+chart = Chart(df, panel=fig[0])              # dans un panneau de Panels
+```
+
+---
+
+## Classe `Panels`
+
+```python
+Panels(nrows=1, ncols=2, *, mosaic=None, figsize=None, dpi=None, labels='A',
+       label_size=None, width_ratios=None, height_ratios=None, wspace=None, hspace=None)
+```
+
+Figure découpée en panneaux, un `Chart` par panneau (`Chart(df, panel=fig[i])`), avec lettres
+A, B, C… Méthodes : `title`, `caption`, `save`, `show`, `get_figure` ; attribut `charts`.
+Détails et exemples : [Figures à plusieurs panneaux](panels.qmd).
+
+```python
+fig = Panels(2, 2, figsize=cm(24, 18))
+Chart(df, panel=fig[0]).line('x', 'y')
+fig.title('Figure 1').save('figure_1.pdf')
+
+fig = Panels(mosaic='AB;AC', labels='(a)')
+Chart(df, panel=fig['A']).bar('x', 'y')
 ```
 
 ---

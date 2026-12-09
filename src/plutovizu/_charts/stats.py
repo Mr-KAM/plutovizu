@@ -494,4 +494,4 @@ class StatsMixin:
                             z_score=1 if standardize else None,
                             cmap=cmap or ('vlag' if standardize else None),
                             center=0 if standardize else None,
-                            figsize=figsize or self.fig.get_size_inches(), **kwargs)
+                            figsize=figsize or self._size_inches(), **kwargs)
