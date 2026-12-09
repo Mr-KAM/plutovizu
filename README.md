@@ -247,11 +247,32 @@ Chart.print_available_palettes(category='seaborn', limit=10)
 ## Développement
 
 ```text
-src/plutovizu/   code du package (chart.py : classe Chart, get_fonts)
-tests/           tests pytest
+src/plutovizu/   code du package
+tests/           tests pytest, un fichier par domaine (conftest.py : données communes)
 docs/            documentation Quarto
 examples/        notebooks de démonstration, un par thème (voir examples/README.md)
 ```
+
+La classe `Chart` (`chart.py`) garde l'apparence, les couleurs, les polices et les
+utilitaires (`save`, `show`…) ; ses graphiques sont rangés par domaine dans
+`src/plutovizu/_charts/`, et `Chart` hérite de chacun :
+
+| Fichier | Contenu |
+| --- | --- |
+| `base.py` | graphiques usuels (line, bar, scatter, pie, waffle, treemap…) |
+| `plots.py` | types matplotlib (stem, contour, 3D, polaire, donut…) |
+| `stats.py` | sciences et analyse (régression, ACP, Tukey, dendrogramme…) |
+| `climate.py` | climatologie (ombrothermique, Walter-Lieth, Emberger…) |
+| `soil.py` | pédologie (textures, profils, rétention, infiltration…) |
+| `maps.py` | cartes et éléments de carte |
+| `ecology.py` | écologie (GLM, ordination, diversité…) |
+| `graphs.py` | graphes et recherche opérationnelle |
+| `text.py` | analyse qualitative (nuage de mots, Likert…) |
+| `complex.py` | graphiques complexes (Pareto, Marimekko, raincloud…) |
+| `seaborn.py` | graphiques seaborn |
+
+Un nouveau graphique s'ajoute comme méthode du fichier de son domaine, avec son test :
+`tests/test_smoke.py` échoue si une méthode publique de `Chart` n'est appelée par aucun test.
 
 ```bash
 uv sync            # installe le package en mode éditable + dépendances dev
