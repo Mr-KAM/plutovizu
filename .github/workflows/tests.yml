@@ -1,0 +1,54 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python }} (${{ matrix.resolution }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+        resolution: [highest]
+        include:
+          # Vérifie que les versions minimales déclarées dans pyproject.toml suffisent
+          - python: "3.10"
+            resolution: lowest-direct
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Tests (versions les plus récentes, verrouillées par uv.lock)
+        if: matrix.resolution == 'highest'
+        run: uv run --all-extras --group dev pytest -q
+
+      - name: Tests (versions minimales)
+        if: matrix.resolution == 'lowest-direct'
+        env:
+          UV_PROJECT_ENVIRONMENT: .venv-lowest
+        run: >
+          uv run --resolution lowest-direct --no-dev --all-extras
+          --with pytest --with pyyaml pytest -q
+
+  build:
+    name: Construction du paquet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build
+      - run: uvx twine check --strict dist/*

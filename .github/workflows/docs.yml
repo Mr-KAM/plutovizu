@@ -1,0 +1,47 @@
+name: Documentation
+
+# Reconstruit la documentation Quarto et la publie sur la branche gh-pages
+# (https://mr-kam.github.io/plutovizu/) à chaque modification de la doc ou du code.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "src/**"
+      - "pyproject.toml"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: docs
+  cancel-in-progress: false
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Environnement Python et noyau Jupyter « plutovizu »
+        run: |
+          uv sync --all-extras --group dev
+          uv run python -m ipykernel install --user --name plutovizu
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Rendu et publication sur gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          uv run quarto publish gh-pages docs --no-prompt --no-browser
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

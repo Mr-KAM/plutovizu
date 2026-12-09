@@ -6,6 +6,17 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Framework :: Matplotlib",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
 dependencies = [
     "bumplot>=0.3.0",
     "circlify>=0.15.0",
@@ -20,6 +31,11 @@ dependencies = [
     "squarify>=0.4.4",
     "wordcloud>=1.9.3",
 ]
+
+[project.urls]
+Documentation = "https://mr-kam.github.io/plutovizu/"
+Source = "https://github.com/Mr-KAM/plutovizu"
+Issues = "https://github.com/Mr-KAM/plutovizu/issues"
 
 [project.optional-dependencies]
 morethemes = [

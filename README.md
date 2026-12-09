@@ -6,6 +6,14 @@
 </p>
 
 <p align="center">
+  <a href="https://pypi.org/project/plutovizu/"><img src="https://img.shields.io/pypi/v/plutovizu" alt="PyPI"></a>
+  <a href="https://pypi.org/project/plutovizu/"><img src="https://img.shields.io/pypi/pyversions/plutovizu" alt="Versions de Python"></a>
+  <a href="https://github.com/Mr-KAM/plutovizu/actions/workflows/tests.yml"><img src="https://github.com/Mr-KAM/plutovizu/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/Mr-KAM/plutovizu/actions/workflows/docs.yml"><img src="https://github.com/Mr-KAM/plutovizu/actions/workflows/docs.yml/badge.svg" alt="Documentation"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/pypi/l/plutovizu" alt="Licence MIT"></a>
+</p>
+
+<p align="center">
   Bibliothèque Python de visualisation de données basée sur matplotlib, avec une API chaînable pour créer des graphiques à partir de DataFrames pandas.
   <br>
   <a href="https://mr-kam.github.io/plutovizu/">Documentation</a> ·
