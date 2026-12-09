@@ -633,7 +633,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="pas-à-pas" class="level3">
 <h3 class="anchored" data-anchor-id="pas-à-pas">Pas à pas</h3>
 <p>Le même graphique en barres, avant et après la mise en forme :</p>
-<div id="4b5496ca" class="cell" data-execution_count="2">
+<div id="f9f2d189" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>rendements <span class="op">=</span> pd.DataFrame({<span class="st">'variete'</span>: [<span class="st">'Sahel-108'</span>, <span class="st">'IR-841'</span>, <span class="st">'Nerica-4'</span>, <span class="st">'Locale'</span>],</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                           <span class="st">'rendement'</span>: [<span class="fl">6.1</span>, <span class="fl">5.4</span>, <span class="fl">4.2</span>, <span class="fl">2.9</span>]})</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Chart(rendements).bar(<span class="st">'variete'</span>, <span class="st">'rendement'</span>).show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -646,7 +646,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="5f4ed0aa" class="cell" data-execution_count="3">
+<div id="53840684" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>(Chart(rendements, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    .font(<span class="st">'Outfit'</span>)                                     <span class="co"># 1. police (Google Fonts)</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    .background(<span class="st">'#f6eee3'</span>)                              <span class="co"># 2. fond</span></span>
@@ -705,7 +705,7 @@ Note
 <section id="gaufres-par-année" class="level3">
 <h3 class="anchored" data-anchor-id="gaufres-par-année">Gaufres par année</h3>
 <p>D’après <a href="https://python-graph-gallery.com/web-waffle-chart-with-groups-evolution/">Waffle chart with groups evolution</a> (Joseph Barbier, données TidyTuesday). Un carré = 5 animaux adoptés.</p>
-<div id="e4926b92" class="cell" data-execution_count="4">
+<div id="77f309a0" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Adoptions par année et par espèce (agrégées depuis le fichier TidyTuesday 2025-03-04)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>adoptions <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'annee'</span>: <span class="bu">range</span>(<span class="dv">2017</span>, <span class="dv">2025</span>),</span>
@@ -740,7 +740,7 @@ Note
 <section id="carte-et-histogramme" class="level3">
 <h3 class="anchored" data-anchor-id="carte-et-histogramme">Carte et histogramme</h3>
 <p>D’après <a href="https://python-graph-gallery.com/web-choropleth-map-with-histogram/">Choropleth map with histogram</a> (Joseph Barbier). L’histogramme des salaires, coloré comme la carte, sert de légende. Nécessite <code>pip install plutovizu[map]</code>.</p>
-<div id="c995b5c9" class="cell" data-execution_count="5">
+<div id="89337d35" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>URL <span class="op">=</span> <span class="st">'https://raw.githubusercontent.com/holtzy/The-Python-Graph-Gallery/refs/heads/master/static/data/'</span></span>
@@ -772,7 +772,7 @@ Note
 <section id="lollipop-dégradé-et-annotations" class="level3">
 <h3 class="anchored" data-anchor-id="lollipop-dégradé-et-annotations">Lollipop dégradé et annotations</h3>
 <p>D’après <a href="https://python-graph-gallery.com/web-lollipop-with-colormap-and-arrow/">Lollipop with colormap and arrow</a> (Joseph Barbier, données NASA). La couleur suit la valeur ; les lignes de repère prennent la couleur de leur niveau.</p>
-<div id="0574ad2a" class="cell" data-execution_count="6">
+<div id="a1959915" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>temperature <span class="op">=</span> pd.read_csv(<span class="st">'https://raw.githubusercontent.com/holtzy/The-Python-Graph-Gallery/'</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>                          <span class="st">'master/static/data/temperature-variation.csv'</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -801,7 +801,7 @@ Note
 <section id="gaufres-dans-le-temps" class="level3">
 <h3 class="anchored" data-anchor-id="gaufres-dans-le-temps">Gaufres dans le temps</h3>
 <p>D’après <a href="https://python-graph-gallery.com/web-waffle-chart-for-time-series/">Waffle chart for time series</a> (Muhammad Azhar, données NOAA). Des colonnes étroites (<code>columns=3</code>) donnent l’allure d’un histogramme ; un carré = 5 cyclones.</p>
-<div id="da8cee4e" class="cell" data-execution_count="7">
+<div id="fb671d80" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cyclones <span class="op">=</span> pd.read_csv(<span class="st">'https://raw.githubusercontent.com/holtzy/The-Python-Graph-Gallery/'</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>                       <span class="st">'master/static/data/storms.csv'</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -831,7 +831,7 @@ Note
 <section id="courbes-étiquetées" class="level3">
 <h3 class="anchored" data-anchor-id="courbes-étiquetées">Courbes étiquetées</h3>
 <p>Données simulées (<a href="https://github.com/Mr-KAM/plutovizu/tree/main/examples/datasets"><code>articles_ia.csv</code></a>). <code>direct_labels=True</code> pose le nom de chaque série sur sa courbe : plus besoin de légende.</p>
-<div id="b9f74091" class="cell" data-execution_count="8">
+<div id="9e22a95a" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>articles <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/articles_ia.csv'</span>, parse_dates<span class="op">=</span>[<span class="st">'mois'</span>])</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>chatgpt <span class="op">=</span> pd.Timestamp(<span class="st">'2022-11-01'</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -859,7 +859,7 @@ Note
 </div>
 </div>
 <p>Les mêmes données, la dernière valeur écrite au bout de chaque courbe (<code>direct_labels='end'</code>) :</p>
-<div id="ceb1b9a9" class="cell" data-execution_count="9">
+<div id="3591dd17" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(Chart(articles.rename(columns<span class="op">=</span>{<span class="st">'humain'</span>: <span class="st">'Écrits par des humains'</span>, <span class="st">'ia'</span>: <span class="st">"Générés par l'IA"</span>}),</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>       figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">7.5</span>))</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    .font(<span class="st">'Source Sans 3'</span>)</span>
@@ -888,7 +888,7 @@ Note
 <section id="histogramme-logarithmique-coloré" class="level3">
 <h3 class="anchored" data-anchor-id="histogramme-logarithmique-coloré">Histogramme logarithmique coloré</h3>
 <p>Données simulées (<a href="https://github.com/Mr-KAM/plutovizu/tree/main/examples/datasets"><code>encheres_publiques.csv</code></a>). <code>log=True</code> : classes égales en échelle log ; <code>hue</code> : barres empilées par groupe ; <code>smooth=True</code> : la même distribution lissée, à l’échelle des effectifs.</p>
-<div id="dcea4b41" class="cell" data-execution_count="10">
+<div id="0c7d4f7f" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>encheres <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/encheres_publiques.csv'</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>(Chart(encheres, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
@@ -925,7 +925,7 @@ Note
 <h3 class="anchored" data-anchor-id="lia-en-chiffres-2025-2026">L’IA en chiffres (2025-2026)</h3>
 <p>Statistiques publiées par Microsoft (<em>Global AI Diffusion</em>), Eurostat (indicateur <code>isoc_eb_ai</code>) et le <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford AI Index 2026</a>, dans <a href="https://github.com/Mr-KAM/plutovizu/tree/main/examples/datasets"><code>examples/datasets/</code></a>. Les valeurs Microsoft autres que l’Afrique du Sud (23,9 %) et la Côte d’Ivoire (13,7 %) sont lues sur les graphiques publiés.</p>
 <p>Trois astuces : <code>Chart(theme=…)</code> change le thème d’un graphique ; <code>color=[…]</code> (une couleur par barre) met une valeur en avant ; une fonction comme <code>pct</code> écrit les nombres avec une virgule décimale (<code>value_format=pct</code>, <code>tick_format(y=pct)</code>).</p>
-<div id="3f1739c3" class="cell" data-execution_count="11">
+<div id="8bcfcf0f" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pct <span class="op">=</span> <span class="kw">lambda</span> v: <span class="ss">f'</span><span class="sc">{</span>v<span class="sc">:.1f}</span><span class="ss"> %'</span>.replace(<span class="st">'.'</span>, <span class="st">','</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>usage <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/ia_generative_monde_civ.csv'</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -953,7 +953,7 @@ Note
 </div>
 </div>
 </div>
-<div id="4b2e5b44" class="cell" data-execution_count="12">
+<div id="b873886f" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>afrique <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/ia_adoption_afrique_2026.csv'</span>).iloc[::<span class="op">-</span><span class="dv">1</span>]   <span class="co"># le plus grand en haut</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>(Chart(afrique, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">5.5</span>), theme<span class="op">=</span><span class="st">'sunset'</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    .bar(<span class="st">'pays'</span>, <span class="st">'adoption'</span>, horizontal<span class="op">=</span><span class="va">True</span>, alpha<span class="op">=</span><span class="dv">1</span>, show_values<span class="op">=</span><span class="va">True</span>, value_format<span class="op">=</span>pct,</span>
@@ -974,7 +974,7 @@ Note
 </div>
 </div>
 </div>
-<div id="f53651e4" class="cell" data-execution_count="13">
+<div id="867f1a03" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>entreprises <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/eurostat_entreprises_ia.csv'</span>, dtype<span class="op">=</span>{<span class="st">'annee'</span>: <span class="bu">str</span>})</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>(Chart(entreprises, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">5.5</span>), theme<span class="op">=</span><span class="st">'ocean'</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    .bar(<span class="st">'annee'</span>, <span class="st">'part'</span>, alpha<span class="op">=</span><span class="dv">1</span>, show_values<span class="op">=</span><span class="va">True</span>, value_format<span class="op">=</span>pct,</span>
@@ -999,7 +999,7 @@ Note
 </div>
 </div>
 </div>
-<div id="71b2f1e2" class="cell" data-execution_count="14">
+<div id="4382193e" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>milliards <span class="op">=</span> <span class="kw">lambda</span> v: <span class="ss">f'</span><span class="sc">{</span>v<span class="sc">:.1f}</span><span class="ss"> Md$'</span>.replace(<span class="st">'.'</span>, <span class="st">','</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>investissement <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/ai_index_2026_investissement.csv'</span>).iloc[::<span class="op">-</span><span class="dv">1</span>]</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>(Chart(investissement, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">4</span>), theme<span class="op">=</span><span class="st">'paper'</span>)</span>
@@ -1027,7 +1027,7 @@ Note
 </div>
 </div>
 </div>
-<div id="57b1047a" class="cell" data-execution_count="15">
+<div id="72edc037" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>supercalculateurs <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/ai_index_2026_supercalculateurs.csv'</span>).iloc[::<span class="op">-</span><span class="dv">1</span>]</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>(Chart(supercalculateurs, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">5</span>), theme<span class="op">=</span><span class="st">'paper'</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    .font(<span class="st">'Outfit'</span>)</span>
@@ -1052,7 +1052,7 @@ Note
 </div>
 </div>
 </div>
-<div id="954e7468" class="cell" data-execution_count="16">
+<div id="72274b37" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>chiffres <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/ai_index_2026_chiffres_cles.csv'</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>(Chart(chiffres, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">5.5</span>), theme<span class="op">=</span><span class="st">'pluto'</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    .font(<span class="st">'Outfit'</span>)</span>
@@ -1077,13 +1077,13 @@ Note
 <h3 class="anchored" data-anchor-id="côte-divoire-cacao-café-et-sites-touristiques">Côte d’Ivoire : cacao, café et sites touristiques</h3>
 <p>Données réelles dans <a href="https://github.com/Mr-KAM/plutovizu/tree/main/examples/datasets"><code>examples/datasets/</code></a> : série du cacao 1960-2024, production par région, chiffres du secteur cacao-café, financement des projets agricoles, population agricole par âge, et 43 sites touristiques (OpenStreetMap). Les limites des régions viennent de <a href="https://www.geoboundaries.org">geoBoundaries</a> (CC BY 4.0). Le notebook <a href="https://github.com/Mr-KAM/plutovizu/blob/main/examples/12_cote_divoire.ipynb">12_cote_divoire</a> reprend ces exemples.</p>
 <p>Les cartes s’appuient sur trois nouveautés : <code>map_points</code> lit un GeoDataFrame directement et dessine des régions dessous (<code>boundary</code>) ; ses étiquettes ne se chevauchent pas ; et <code>choropleth</code> grise les régions sans données.</p>
-<div id="d2d2b7ad" class="cell" data-execution_count="17">
+<div id="fcd91f15" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>cacao <span class="op">=</span> [<span class="st">'#5b3a29'</span>, <span class="st">'#b5733b'</span>, <span class="st">'#e3b15a'</span>, <span class="st">'#8a9a5b'</span>]   <span class="co"># cabosse, fève, or, feuille</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="62e0c34d" class="cell" data-execution_count="18">
+<div id="e1b2466f" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>serie <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/cacao_prix_production_1960_2024.csv'</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>serie[<span class="st">'production_mt'</span>] <span class="op">=</span> serie[<span class="st">'production_t'</span>] <span class="op">/</span> <span class="fl">1e6</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1112,7 +1112,7 @@ Note
 </div>
 </div>
 </div>
-<div id="0f1fb781" class="cell" data-execution_count="19">
+<div id="bad5811b" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>(Chart(serie, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">5</span>), theme<span class="op">=</span><span class="st">'sahel'</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    .set_colors([cacao[<span class="dv">1</span>]])</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    .step(<span class="st">'annee'</span>, <span class="st">'prix_fcfa_kg'</span>, where<span class="op">=</span><span class="st">'post'</span>, fill<span class="op">=</span><span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
@@ -1138,7 +1138,7 @@ Note
 </div>
 </div>
 </div>
-<div id="f9d7b7b2" class="cell" data-execution_count="20">
+<div id="6fb5bbf2" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>regions <span class="op">=</span> gpd.read_file(<span class="st">'../examples/datasets/civ_regions.geojson'</span>)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>production <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/cacao_cafe_regions.csv'</span>)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>cacao_2023 <span class="op">=</span> production.query(<span class="st">"produit == 'Cacao' and annee == 2023"</span>)</span>
@@ -1165,7 +1165,7 @@ Note
 </div>
 </div>
 </div>
-<div id="0c61fee3" class="cell" data-execution_count="21">
+<div id="9d2b51d4" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>recul <span class="op">=</span> (production.query(<span class="st">"produit == 'Cacao'"</span>)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>         .pivot(index<span class="op">=</span><span class="st">'region'</span>, columns<span class="op">=</span><span class="st">'annee'</span>, values<span class="op">=</span><span class="st">'tonnes'</span>).div(<span class="dv">1000</span>)</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>         .nlargest(<span class="dv">10</span>, <span class="dv">2022</span>).iloc[::<span class="op">-</span><span class="dv">1</span>].reset_index())</span>
@@ -1191,7 +1191,7 @@ Note
 </div>
 </div>
 </div>
-<div id="cb1d4061" class="cell" data-execution_count="22">
+<div id="985ac7eb" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>chiffres <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/cacao_cafe_chiffres.csv'</span>)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>evolution <span class="op">=</span> (chiffres.pivot_table(index<span class="op">=</span><span class="st">'rubrique'</span>, columns<span class="op">=</span>[<span class="st">'produit'</span>, <span class="st">'annee'</span>], values<span class="op">=</span><span class="st">'valeur'</span>)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>             .pipe(<span class="kw">lambda</span> t: (t.xs(<span class="dv">2023</span>, axis<span class="op">=</span><span class="dv">1</span>, level<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> t.xs(<span class="dv">2022</span>, axis<span class="op">=</span><span class="dv">1</span>, level<span class="op">=</span><span class="dv">1</span>) <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> <span class="dv">100</span>)</span>
@@ -1223,7 +1223,7 @@ Note
 </div>
 </div>
 </div>
-<div id="12c58cd0" class="cell" data-execution_count="23">
+<div id="f6a32a3d" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>financement <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/financement_agricole.csv'</span>).query(<span class="st">'annee == 2023'</span>)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> financement[<span class="st">'millions_fcfa'</span>].<span class="bu">sum</span>() <span class="op">/</span> <span class="dv">1000</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1244,7 +1244,7 @@ Note
 </div>
 </div>
 </div>
-<div id="cb9c9643" class="cell" data-execution_count="24">
+<div id="4146642d" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>population <span class="op">=</span> pd.read_csv(<span class="st">'../examples/datasets/pyramide_population_agricole_2024.csv'</span>)</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>population[[<span class="st">'Hommes'</span>, <span class="st">'Femmes'</span>]] <span class="op">=</span> population[[<span class="st">'hommes'</span>, <span class="st">'femmes'</span>]] <span class="op">*</span> <span class="dv">100</span>   <span class="co"># en milliers</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1265,7 +1265,7 @@ Note
 </div>
 </div>
 </div>
-<div id="ddabc96d" class="cell" data-execution_count="25">
+<div id="28a89474" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>sites <span class="op">=</span> (gpd.read_file(<span class="st">'../examples/datasets/sites-touristiques-en-cote-divoire.geojson'</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>         .rename(columns<span class="op">=</span>{<span class="st">"Nom_de_l'établissement"</span>: <span class="st">'site'</span>}))</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>sites[<span class="st">'site'</span>] <span class="op">=</span> sites[<span class="st">'site'</span>].<span class="bu">str</span>.replace(<span class="st">'’'</span>, <span class="st">"'"</span>)</span>
