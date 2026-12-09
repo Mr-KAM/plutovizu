@@ -1,6 +1,6 @@
 """Diagrammes : Sankey, chord, Venn, logigrammes / organigrammes (flowchart) et diagrammes de
 séquence. Méthodes de Chart (classe mixin)."""
-from typing import Dict, List, Optional, Union
+from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd

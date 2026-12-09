@@ -351,7 +351,6 @@ class ClimateMixin:
                                  optimum=(60, 80, 24, 30), tolerance=(40, 90, 18, 34))
         """
         self.chart_type = 'ecoclimatogram'
-        ink = plt.rcParams['axes.labelcolor']
         p = self._palette()
         for zone, alpha, name in ((tolerance, 0.10, 'Zone de tolérance'), (optimum, 0.22, 'Zone optimale')):
             if zone is None:
