@@ -506,6 +506,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./animation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Graphiques animés</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./infographie.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Infographie</span></a>
   </div>
@@ -604,7 +610,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="mettre-en-avant" class="level2">
 <h2 class="anchored" data-anchor-id="mettre-en-avant">Mettre en avant</h2>
 <p><code>highlight</code> garde la couleur des éléments nommés et passe les autres dans un gris accordé au thème. Le nom est une <strong>catégorie</strong> (étiquette de l’axe) ou une <strong>série</strong> (nom de la courbe, du groupe de barres) :</p>
-<div id="859a9fa1" class="cell" data-execution_count="2">
+<div id="3d11c210" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>regions <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'region'</span>: [<span class="st">'Gbêkê'</span>, <span class="st">'Poro'</span>, <span class="st">'Bélier'</span>, <span class="st">'Hambol'</span>, <span class="st">'Iffou'</span>, <span class="st">'Tchologo'</span>],</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'rendement'</span>: [<span class="fl">3.1</span>, <span class="fl">4.2</span>, <span class="fl">2.8</span>, <span class="fl">3.6</span>, <span class="fl">2.5</span>, <span class="fl">3.3</span>]})</span>
@@ -625,7 +631,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Sur des courbes, la série mise en avant passe au premier plan ; <code>color=</code> change sa couleur (une seule, ou un dictionnaire <code>{nom: couleur}</code>), <code>others=</code> celle des autres :</p>
-<div id="52c7a5fc" class="cell" data-execution_count="3">
+<div id="eea7730a" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>annees <span class="op">=</span> pd.DataFrame({<span class="st">'annee'</span>: <span class="bu">range</span>(<span class="dv">2015</span>, <span class="dv">2025</span>),</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                       <span class="st">'Riz'</span>: [<span class="fl">2.1</span>, <span class="fl">2.3</span>, <span class="fl">2.2</span>, <span class="fl">2.6</span>, <span class="fl">2.8</span>, <span class="fl">2.5</span>, <span class="fl">3.0</span>, <span class="fl">3.3</span>, <span class="fl">3.1</span>, <span class="fl">3.6</span>],</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                       <span class="st">'Maïs'</span>: [<span class="fl">1.8</span>, <span class="fl">1.9</span>, <span class="fl">2.0</span>, <span class="fl">1.9</span>, <span class="fl">2.1</span>, <span class="fl">2.2</span>, <span class="fl">2.1</span>, <span class="fl">2.3</span>, <span class="fl">2.4</span>, <span class="fl">2.3</span>],</span>
@@ -650,7 +656,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="situer-par-rapport-à-une-référence" class="level2">
 <h2 class="anchored" data-anchor-id="situer-par-rapport-à-une-référence">Situer par rapport à une référence</h2>
 <p><code>reference_line</code> accepte un nombre, <code>'mean'</code> ou <code>'median'</code> (avec la colonne <code>of=</code>). Le texte s’écrit au bout de la ligne ; <code>{value}</code> y insère la valeur, avec une virgule décimale. <code>axis='x'</code> trace une ligne verticale (une date, un changement de pratique…). <code>reference_band</code> ombre une zone entre deux valeurs ; <code>side='right'</code> déplace son texte à droite s’il gêne les données :</p>
-<div id="f6693b77" class="cell" data-execution_count="4">
+<div id="201af584" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">4</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>suivi <span class="op">=</span> pd.DataFrame({<span class="st">'semaine'</span>: <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">21</span>),</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                      <span class="st">'temperature'</span>: <span class="dv">27</span> <span class="op">+</span> <span class="fl">2.5</span> <span class="op">*</span> np.sin(np.arange(<span class="dv">20</span>) <span class="op">/</span> <span class="dv">3</span>) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.4</span>, <span class="dv">20</span>)})</span>
@@ -675,7 +681,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="conclure" class="level2">
 <h2 class="anchored" data-anchor-id="conclure">Conclure</h2>
 <p><code>message</code> place un encadré dans le graphique, avec un titre facultatif en couleur d’accent. <code>loc</code> choisit le coin : <code>'upper left'</code> (défaut), <code>'upper right'</code>, <code>'lower left'</code>, <code>'lower right'</code>, <code>'upper center'</code>, <code>'lower center'</code> ou <code>'center'</code>. L’encadré est opaque : laissez-lui de la place (<code>set_limits(ylim=…)</code>) s’il recouvre des données.</p>
-<div id="1af204ce" class="cell" data-execution_count="5">
+<div id="c7a38b0c" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>essai <span class="op">=</span> pd.DataFrame({<span class="st">'dose'</span>: [<span class="st">'0'</span>, <span class="st">'40'</span>, <span class="st">'80'</span>, <span class="st">'120'</span>], <span class="st">'rendement'</span>: [<span class="fl">3.1</span>, <span class="fl">3.9</span>, <span class="fl">4.3</span>, <span class="fl">4.4</span>]})</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>(Chart(essai, figsize<span class="op">=</span>cm(<span class="dv">16</span>, <span class="dv">9</span>))</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    .bar(<span class="st">'dose'</span>, <span class="st">'rendement'</span>)</span>

@@ -312,6 +312,18 @@
     ]
   },
   {
+    "objectID": "api.html#graphiques-animés",
+    "href": "api.html#graphiques-animés",
+    "title": "Référence API",
+    "section": "Graphiques animés",
+    "text": "Graphiques animés\n\nanimate(frame, draw, filename, fps=2, cumulative=False, fixed_axes=True, label=True, label_format='{}', pause=1.0, order=None, dpi=None)\nUne image par valeur de la colonne frame, dessinée par draw (fonction qui reçoit un Chart de cette partie des données) ; axes fixes ; .gif, .webp ou .mp4 (ffmpeg). Renvoie le graphique ; chart.frames donne le nombre d’images. Détails : Graphiques animés.\nChart(df).animate('annee', lambda c: c.bar('region', 'rendement'), 'rendements.gif')\nChart(df).animate('mois', lambda c: c.line('mois', 'pluie'), 'pluie.mp4', cumulative=True, fps=4)",
+    "crumbs": [
+      "Documentation",
+      "Référence",
+      "Référence API"
+    ]
+  },
+  {
     "objectID": "api.html#classe-panels",
     "href": "api.html#classe-panels",
     "title": "Référence API",
@@ -672,6 +684,54 @@
     ]
   },
   {
+    "objectID": "export.html",
+    "href": "export.html",
+    "title": "Export interactif (HTML)",
+    "section": "",
+    "text": "to_html() transforme un graphique en page web interactive : le lecteur survole une barre ou un point pour lire sa valeur, zoome à la molette, se déplace en faisant glisser, revient à la vue d’origine par un double-clic, et télécharge l’image en SVG ou en PNG.\nLa page est autonome : un seul fichier, sans connexion ni bibliothèque à installer. Elle s’ouvre dans n’importe quel navigateur, s’envoie par courriel, se dépose sur un site ou une plateforme de formation. Le graphique y est dessiné exactement comme avec save().",
+    "crumbs": [
+      "Documentation",
+      "Mise en forme",
+      "Export interactif (HTML)"
+    ]
+  },
+  {
+    "objectID": "export.html#essayez",
+    "href": "export.html#essayez",
+    "title": "Export interactif (HTML)",
+    "section": "Essayez",
+    "text": "Essayez\nSurvolez les barres et les points, zoomez, faites glisser, double-cliquez :\nregions = pd.DataFrame({\n    'region': ['Gbêkê', 'Poro', 'Bélier', 'Hambol', 'Iffou', 'Tchologo'],\n    'rendement': [3.1, 4.2, 2.8, 3.6, 2.5, 3.3]})\npage = (Chart(regions, figsize=cm(16, 9))\n        .bar('region', 'rendement')\n        .highlight('Poro')\n        .reference_line('mean', of='rendement')\n        .labels(xlabel='Région', ylabel='Rendement (t/ha)')\n        .title('Rendement du riz par région')\n        .to_html())\napercu(page)\n\n\n\nUne figure à plusieurs panneaux s’exporte de la même façon, avec les infobulles de chaque panneau :\nrng = np.random.default_rng(3)\nmois = pd.DataFrame({'mois': pd.date_range('2024-01-01', periods=12, freq='MS'),\n                     'pluie': [16, 24, 87, 117, 93, 148, 143, 216, 167, 109, 30, 33]})\nparcelles = pd.DataFrame({'azote': rng.uniform(0, 120, 40)})\nparcelles['rendement'] = 3 + 0.02 * parcelles['azote'] + rng.normal(0, 0.4, 40)\n\nfig = Panels(1, 2, figsize=cm(24, 9))\nChart(mois, panel=fig[0]).line('mois', 'pluie').mark_extremes().title('Pluie (mm)')\nChart(parcelles, panel=fig[1]).scatter('azote', 'rendement').title('Réponse à l’azote')\napercu(fig.title('Station de Téné').to_html(), hauteur=380)",
+    "crumbs": [
+      "Documentation",
+      "Mise en forme",
+      "Export interactif (HTML)"
+    ]
+  },
+  {
+    "objectID": "export.html#utilisation",
+    "href": "export.html#utilisation",
+    "title": "Export interactif (HTML)",
+    "section": "Utilisation",
+    "text": "Utilisation\n\n\n\nAppel\nRésultat\n\n\n\n\nchart.to_html('fichier.html')\nÉcrit la page ; renvoie le graphique (chaînage, comme save)\n\n\nchart.to_html()\nRenvoie le code HTML (texte), à intégrer dans un site ou un notebook\n\n\nchart.to_html(title='…')\nTitre de l’onglet du navigateur (défaut : titre du graphique)\n\n\nchart.to_html(tooltips=False)\nSans infobulles (zoom et téléchargement restent)\n\n\npanels.to_html('figure.html')\nToute une figure Panels\n\n\n\nDans un notebook Jupyter, la page s’affiche directement :\nfrom IPython.display import HTML\nHTML(chart.to_html())",
+    "crumbs": [
+      "Documentation",
+      "Mise en forme",
+      "Export interactif (HTML)"
+    ]
+  },
+  {
+    "objectID": "export.html#infobulles",
+    "href": "export.html#infobulles",
+    "title": "Export interactif (HTML)",
+    "section": "Infobulles",
+    "text": "Infobulles\nLes infobulles indiquent la série, puis les valeurs des deux axes, nommées d’après labels(xlabel=…, ylabel=…), avec une virgule décimale. Elles couvrent :\n\nles barres (simples, groupées, horizontales) : catégorie et valeur ;\nles courbes (chaque point) et les nuages de points, dates comprises ;\nles cartes de chaleur (heatmap, pivot_heatmap, mesh…) : ligne, colonne, valeur ;\nles camemberts et anneaux : nom et part en %.\n\nLes autres graphiques (aires, 3D, cartes, diagrammes, nuage de mots…) s’exportent aussi, avec zoom et téléchargement, sans infobulles. Les lignes de référence (reference_line) et les extrêmes signalés (mark_extremes) n’en reçoivent pas : leurs valeurs sont déjà écrites.\n\n\n\n\n\n\nNoteBon à savoir\n\n\n\n\nRendu identique : la page contient le graphique en SVG, produit par le même moteur que save() ; thème, polices, coins arrondis et traduction sont conservés.\nPoids : de 20 à 300 ko selon le graphique ; au-delà de 3 000 points dans une série, celle-ci n’a plus d’infobulles pour garder un fichier léger.\nReproductible : deux exports du même graphique donnent exactement le même fichier.",
+    "crumbs": [
+      "Documentation",
+      "Mise en forme",
+      "Export interactif (HTML)"
+    ]
+  },
+  {
     "objectID": "infographie.html",
     "href": "infographie.html",
     "title": "Infographie",
@@ -720,51 +780,63 @@
     ]
   },
   {
-    "objectID": "export.html",
-    "href": "export.html",
-    "title": "Export interactif (HTML)",
+    "objectID": "animation.html",
+    "href": "animation.html",
+    "title": "Graphiques animés",
     "section": "",
-    "text": "to_html() transforme un graphique en page web interactive : le lecteur survole une barre ou un point pour lire sa valeur, zoome à la molette, se déplace en faisant glisser, revient à la vue d’origine par un double-clic, et télécharge l’image en SVG ou en PNG.\nLa page est autonome : un seul fichier, sans connexion ni bibliothèque à installer. Elle s’ouvre dans n’importe quel navigateur, s’envoie par courriel, se dépose sur un site ou une plateforme de formation. Le graphique y est dessiné exactement comme avec save().",
+    "text": "animate() fait défiler un graphique dans le temps : une image par valeur d’une colonne (année, mois, campagne…), enregistrée en GIF, WebP ou MP4. Les axes restent fixes d’une image à l’autre et la valeur courante s’affiche au-dessus du graphique.\nLe deuxième argument est une fonction qui dessine une image : elle reçoit un Chart des seules lignes de l’année en cours et s’écrit comme d’habitude, chaînage compris (title, highlight, reference_line…).",
     "crumbs": [
       "Documentation",
       "Mise en forme",
-      "Export interactif (HTML)"
+      "Graphiques animés"
     ]
   },
   {
-    "objectID": "export.html#essayez",
-    "href": "export.html#essayez",
-    "title": "Export interactif (HTML)",
-    "section": "Essayez",
-    "text": "Essayez\nSurvolez les barres et les points, zoomez, faites glisser, double-cliquez :\nregions = pd.DataFrame({\n    'region': ['Gbêkê', 'Poro', 'Bélier', 'Hambol', 'Iffou', 'Tchologo'],\n    'rendement': [3.1, 4.2, 2.8, 3.6, 2.5, 3.3]})\npage = (Chart(regions, figsize=cm(16, 9))\n        .bar('region', 'rendement')\n        .highlight('Poro')\n        .reference_line('mean', of='rendement')\n        .labels(xlabel='Région', ylabel='Rendement (t/ha)')\n        .title('Rendement du riz par région')\n        .to_html())\napercu(page)\n\n\n\nUne figure à plusieurs panneaux s’exporte de la même façon, avec les infobulles de chaque panneau :\nrng = np.random.default_rng(3)\nmois = pd.DataFrame({'mois': pd.date_range('2024-01-01', periods=12, freq='MS'),\n                     'pluie': [16, 24, 87, 117, 93, 148, 143, 216, 167, 109, 30, 33]})\nparcelles = pd.DataFrame({'azote': rng.uniform(0, 120, 40)})\nparcelles['rendement'] = 3 + 0.02 * parcelles['azote'] + rng.normal(0, 0.4, 40)\n\nfig = Panels(1, 2, figsize=cm(24, 9))\nChart(mois, panel=fig[0]).line('mois', 'pluie').mark_extremes().title('Pluie (mm)')\nChart(parcelles, panel=fig[1]).scatter('azote', 'rendement').title('Réponse à l’azote')\napercu(fig.title('Station de Téné').to_html(), hauteur=380)",
+    "objectID": "animation.html#une-image-par-année",
+    "href": "animation.html#une-image-par-année",
+    "title": "Graphiques animés",
+    "section": "Une image par année",
+    "text": "Une image par année\nrng = np.random.default_rng(0)\nregions = ['Gbêkê', 'Poro', 'Bélier', 'Hambol']\nrendements = pd.DataFrame(\n    [(annee, region, round(2 + 0.15 * (annee - 2015) + 0.4 * i + rng.normal(0, 0.3), 2))\n     for annee in range(2015, 2025) for i, region in enumerate(regions)],\n    columns=['annee', 'region', 'rendement'])\n\napercu(Chart(rendements, figsize=cm(16, 9)), 'annee',\n       lambda c: (c.bar('region', 'rendement')\n                   .highlight('Poro')\n                   .labels(ylabel='Rendement (t/ha)')\n                   .title('Rendement du riz par région')),\n       fps=2)",
     "crumbs": [
       "Documentation",
       "Mise en forme",
-      "Export interactif (HTML)"
+      "Graphiques animés"
     ]
   },
   {
-    "objectID": "export.html#utilisation",
-    "href": "export.html#utilisation",
-    "title": "Export interactif (HTML)",
-    "section": "Utilisation",
-    "text": "Utilisation\n\n\n\nAppel\nRésultat\n\n\n\n\nchart.to_html('fichier.html')\nÉcrit la page ; renvoie le graphique (chaînage, comme save)\n\n\nchart.to_html()\nRenvoie le code HTML (texte), à intégrer dans un site ou un notebook\n\n\nchart.to_html(title='…')\nTitre de l’onglet du navigateur (défaut : titre du graphique)\n\n\nchart.to_html(tooltips=False)\nSans infobulles (zoom et téléchargement restent)\n\n\npanels.to_html('figure.html')\nToute une figure Panels\n\n\n\nDans un notebook Jupyter, la page s’affiche directement :\nfrom IPython.display import HTML\nHTML(chart.to_html())",
+    "objectID": "animation.html#une-courbe-qui-avance",
+    "href": "animation.html#une-courbe-qui-avance",
+    "title": "Graphiques animés",
+    "section": "Une courbe qui avance",
+    "text": "Une courbe qui avance\nAvec cumulative=True, chaque image montre toutes les données jusqu’à sa valeur :\npluie = pd.DataFrame({\n    'mois': pd.date_range('2024-01-01', periods=12, freq='MS'),\n    'pluie': [16, 24, 87, 117, 93, 148, 143, 216, 167, 109, 30, 33]})\n\napercu(Chart(pluie, figsize=cm(16, 9)), 'mois',\n       lambda c: c.line('mois', 'pluie').labels(ylabel='Pluie (mm)').title('Pluviométrie 2024'),\n       cumulative=True, fps=4)",
     "crumbs": [
       "Documentation",
       "Mise en forme",
-      "Export interactif (HTML)"
+      "Graphiques animés"
     ]
   },
   {
-    "objectID": "export.html#infobulles",
-    "href": "export.html#infobulles",
-    "title": "Export interactif (HTML)",
-    "section": "Infobulles",
-    "text": "Infobulles\nLes infobulles indiquent la série, puis les valeurs des deux axes, nommées d’après labels(xlabel=…, ylabel=…), avec une virgule décimale. Elles couvrent :\n\nles barres (simples, groupées, horizontales) : catégorie et valeur ;\nles courbes (chaque point) et les nuages de points, dates comprises ;\nles cartes de chaleur (heatmap, pivot_heatmap, mesh…) : ligne, colonne, valeur ;\nles camemberts et anneaux : nom et part en %.\n\nLes autres graphiques (aires, 3D, cartes, diagrammes, nuage de mots…) s’exportent aussi, avec zoom et téléchargement, sans infobulles. Les lignes de référence (reference_line) et les extrêmes signalés (mark_extremes) n’en reçoivent pas : leurs valeurs sont déjà écrites.\n\n\n\n\n\n\nNoteBon à savoir\n\n\n\n\nRendu identique : la page contient le graphique en SVG, produit par le même moteur que save() ; thème, polices, coins arrondis et traduction sont conservés.\nPoids : de 20 à 300 ko selon le graphique ; au-delà de 3 000 points dans une série, celle-ci n’a plus d’infobulles pour garder un fichier léger.\nReproductible : deux exports du même graphique donnent exactement le même fichier.",
+    "objectID": "animation.html#options",
+    "href": "animation.html#options",
+    "title": "Graphiques animés",
+    "section": "Options",
+    "text": "Options\n\n\n\n\n\n\n\n\nParamètre\nDéfaut\nRôle\n\n\n\n\nframe\n—\nColonne qui fait défiler les images\n\n\ndraw\n—\nFonction qui dessine une image : lambda c: c.bar(x, y)…\n\n\nfilename\n—\nFichier .gif, .webp ou .mp4\n\n\nfps\n2\nImages par seconde\n\n\ncumulative\nFalse\nChaque image montre les données jusqu’à sa valeur\n\n\nfixed_axes\nTrue\nMêmes limites d’axes sur toutes les images\n\n\nlabel\nTrue\nValeur courante écrite au-dessus du graphique, à droite\n\n\nlabel_format\n'{}'\nFormat de cette valeur : 'Campagne {}' ; les dates s’écrivent 2024, 2024-03 ou 2024-03-15 selon la série\n\n\npause\n1.0\nDurée (s) de la dernière image avant de recommencer\n\n\norder\ncroissant\nOrdre des valeurs : order=[2024, 2020]\n\n\ndpi\n100\nRésolution des images\n\n\n\nLe thème, la taille (figsize), la langue (translate) et l’arrondi des coins (rounded) du Chart de départ s’appliquent à toutes les images :\nChart(df, figsize=cm(16, 9), theme='sahel').translate('en').animate(\n    'annee', lambda c: c.line('mois', 'temperature'), 'climat.mp4', fps=4)",
     "crumbs": [
       "Documentation",
       "Mise en forme",
-      "Export interactif (HTML)"
+      "Graphiques animés"
+    ]
+  },
+  {
+    "objectID": "animation.html#formats",
+    "href": "animation.html#formats",
+    "title": "Graphiques animés",
+    "section": "Formats",
+    "text": "Formats\n\n\n\nFormat\nAtouts\nPrérequis\n\n\n\n\n.gif\nLu partout : courriel, présentation, site, réseaux sociaux\nAucun\n\n\n.webp\nPlus léger et plus net qu’un GIF ; navigateurs récents\nAucun\n\n\n.mp4\nLe plus léger pour de longues animations ; lecteurs vidéo, PowerPoint\nffmpeg installé\n\n\n\n\n\n\n\n\n\nNoteBon à savoir\n\n\n\n\nAxes fixes : les limites communes couvrent toutes les images ; une image d’un seul point (début d’une animation cumulative) ne les élargit pas.\nLes catégories doivent être les mêmes d’une image à l’autre pour que les barres ne changent pas de place (ajoutez des lignes à 0 si une région manque une année).\nAu plus 500 images ; au-delà, regroupez les valeurs (par mois plutôt que par jour…).\nanimate crée ses propres images : il ne s’utilise pas dans un panneau de Panels.",
+    "crumbs": [
+      "Documentation",
+      "Mise en forme",
+      "Graphiques animés"
     ]
   },
   {
