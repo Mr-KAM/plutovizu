@@ -1,0 +1,115 @@
+---
+title: "Graphiques animés"
+---
+
+```{python}
+#| include: false
+import base64
+import os
+import tempfile
+import numpy as np
+import pandas as pd
+from plutovizu import Chart, cm, set_theme
+
+set_theme('editorial')   # thème par défaut de la documentation
+
+
+def apercu(chart, frame, draw, **options):
+    """Fabrique le GIF et l'insère dans la page (image intégrée, cellule « asis »)."""
+    path = os.path.join(tempfile.mkdtemp(), 'animation.gif')
+    chart.animate(frame, draw, path, **options)
+    data = base64.b64encode(open(path, 'rb').read()).decode()
+    print(f'<img src="data:image/gif;base64,{data}" style="max-width:100%" '
+          'alt="Graphique animé">')
+```
+
+`animate()` fait défiler un graphique dans le temps : **une image par valeur** d'une colonne
+(année, mois, campagne…), enregistrée en GIF, WebP ou MP4. Les axes restent fixes d'une
+image à l'autre et la valeur courante s'affiche au-dessus du graphique.
+
+```python
+from plutovizu import Chart
+
+Chart(df).animate('annee', lambda c: c.bar('region', 'rendement'), 'rendements.gif')
+```
+
+Le deuxième argument est une **fonction qui dessine une image** : elle reçoit un `Chart` des
+seules lignes de l'année en cours et s'écrit comme d'habitude, chaînage compris (`title`,
+`highlight`, `reference_line`…).
+
+## Une image par année
+
+```{python}
+#| output: asis
+rng = np.random.default_rng(0)
+regions = ['Gbêkê', 'Poro', 'Bélier', 'Hambol']
+rendements = pd.DataFrame(
+    [(annee, region, round(2 + 0.15 * (annee - 2015) + 0.4 * i + rng.normal(0, 0.3), 2))
+     for annee in range(2015, 2025) for i, region in enumerate(regions)],
+    columns=['annee', 'region', 'rendement'])
+
+apercu(Chart(rendements, figsize=cm(16, 9)), 'annee',
+       lambda c: (c.bar('region', 'rendement')
+                   .highlight('Poro')
+                   .labels(ylabel='Rendement (t/ha)')
+                   .title('Rendement du riz par région')),
+       fps=2)
+```
+
+## Une courbe qui avance
+
+Avec `cumulative=True`, chaque image montre toutes les données **jusqu'à** sa valeur :
+
+```{python}
+#| output: asis
+pluie = pd.DataFrame({
+    'mois': pd.date_range('2024-01-01', periods=12, freq='MS'),
+    'pluie': [16, 24, 87, 117, 93, 148, 143, 216, 167, 109, 30, 33]})
+
+apercu(Chart(pluie, figsize=cm(16, 9)), 'mois',
+       lambda c: c.line('mois', 'pluie').labels(ylabel='Pluie (mm)').title('Pluviométrie 2024'),
+       cumulative=True, fps=4)
+```
+
+## Options
+
+| Paramètre | Défaut | Rôle |
+|---|---|---|
+| `frame` | — | Colonne qui fait défiler les images |
+| `draw` | — | Fonction qui dessine une image : `lambda c: c.bar(x, y)…` |
+| `filename` | — | Fichier `.gif`, `.webp` ou `.mp4` |
+| `fps` | `2` | Images par seconde |
+| `cumulative` | `False` | Chaque image montre les données jusqu'à sa valeur |
+| `fixed_axes` | `True` | Mêmes limites d'axes sur toutes les images |
+| `label` | `True` | Valeur courante écrite au-dessus du graphique, à droite |
+| `label_format` | `'{}'` | Format de cette valeur : `'Campagne {}'` ; les dates s'écrivent `2024`, `2024-03` ou `2024-03-15` selon la série |
+| `pause` | `1.0` | Durée (s) de la dernière image avant de recommencer |
+| `order` | croissant | Ordre des valeurs : `order=[2024, 2020]` |
+| `dpi` | `100` | Résolution des images |
+
+Le thème, la taille (`figsize`), la langue (`translate`) et l'arrondi des coins (`rounded`)
+du `Chart` de départ s'appliquent à toutes les images :
+
+```python
+Chart(df, figsize=cm(16, 9), theme='sahel').translate('en').animate(
+    'annee', lambda c: c.line('mois', 'temperature'), 'climat.mp4', fps=4)
+```
+
+## Formats
+
+| Format | Atouts | Prérequis |
+|---|---|---|
+| `.gif` | Lu partout : courriel, présentation, site, réseaux sociaux | Aucun |
+| `.webp` | Plus léger et plus net qu'un GIF ; navigateurs récents | Aucun |
+| `.mp4` | Le plus léger pour de longues animations ; lecteurs vidéo, PowerPoint | [ffmpeg](https://ffmpeg.org) installé |
+
+::: {.callout-note}
+## Bon à savoir
+- **Axes fixes** : les limites communes couvrent toutes les images ; une image d'un seul
+  point (début d'une animation cumulative) ne les élargit pas.
+- Les catégories doivent être les mêmes d'une image à l'autre pour que les barres ne
+  changent pas de place (ajoutez des lignes à 0 si une région manque une année).
+- Au plus 500 images ; au-delà, regroupez les valeurs (par mois plutôt que par jour…).
+- `animate` crée ses propres images : il ne s'utilise pas dans un panneau de
+  [Panels](panels.qmd).
+:::

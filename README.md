@@ -159,6 +159,17 @@ Chart(df).bar('region', 'rendement').title('Rendements').to_html('rendements.htm
 fig.to_html('figure_1.html')                     # une figure Panels entière
 ```
 
+## Graphiques animés
+
+`animate()` fait défiler un graphique dans le temps, une image par valeur d'une colonne,
+axes fixes ; enregistrement en GIF, WebP ou MP4 :
+
+```python
+Chart(df).animate('annee', lambda c: c.bar('region', 'rendement').highlight('Poro'),
+                  'rendements.gif')
+Chart(df).animate('mois', lambda c: c.line('mois', 'pluie'), 'pluie.mp4', cumulative=True)
+```
+
 ## Thèmes
 
 Quinze thèmes maison pour sortir du style matplotlib classique :

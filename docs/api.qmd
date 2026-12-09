@@ -121,6 +121,22 @@ page = Chart(df).line('mois', 'pluie').to_html()
 
 ---
 
+## Graphiques animés
+
+### `animate(frame, draw, filename, fps=2, cumulative=False, fixed_axes=True, label=True, label_format='{}', pause=1.0, order=None, dpi=None)`
+
+Une image par valeur de la colonne `frame`, dessinée par `draw` (fonction qui reçoit un
+`Chart` de cette partie des données) ; axes fixes ; `.gif`, `.webp` ou `.mp4` (ffmpeg).
+Renvoie le graphique ; `chart.frames` donne le nombre d'images.
+Détails : [Graphiques animés](animation.qmd).
+
+```python
+Chart(df).animate('annee', lambda c: c.bar('region', 'rendement'), 'rendements.gif')
+Chart(df).animate('mois', lambda c: c.line('mois', 'pluie'), 'pluie.mp4', cumulative=True, fps=4)
+```
+
+---
+
 ## Classe `Panels`
 
 ```python

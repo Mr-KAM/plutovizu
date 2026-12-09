@@ -37,6 +37,7 @@ from ._charts import (
     ComplexChartsMixin,
     SeabornMixin,
     NarrativeMixin,
+    AnimationMixin,
 )
 
 
@@ -52,6 +53,7 @@ class Chart(BasicChartsMixin,
             ComplexChartsMixin,
             SeabornMixin,
             NarrativeMixin,
+            AnimationMixin,
             DiagramsMixin):
     """
     EN: Fluent chart builder that wraps matplotlib for pandas DataFrames.
@@ -159,6 +161,7 @@ class Chart(BasicChartsMixin,
         self.data = data
         self._figsize = figsize    # None : taille par défaut (FIGSIZE, height/aspect pour seaborn)
         self._dpi = dpi
+        self._theme = theme                       # repris par animate() pour chaque image
         self._panels_owner = None                 # figure Panels qui contient ce graphique
         if panel is None:
             self.fig, self.ax = plt.subplots(figsize=figsize or FIGSIZE, dpi=dpi)

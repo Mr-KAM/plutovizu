@@ -15,6 +15,7 @@ from .text import TextMixin
 from .complex import ComplexChartsMixin
 from .seaborn import SeabornMixin
 from .narrative import NarrativeMixin
+from .animation import AnimationMixin
 
 __all__ = [
     'BasicChartsMixin',
@@ -29,4 +30,5 @@ __all__ = [
     'ComplexChartsMixin',
     'SeabornMixin',
     'NarrativeMixin',
+    'AnimationMixin',
 ]
