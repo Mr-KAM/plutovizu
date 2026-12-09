@@ -84,6 +84,27 @@ chart = Chart(df, panel=fig[0])              # dans un panneau de Panels
 
 ---
 
+## Annotations narratives
+
+À chaîner après un graphique ; détails et exemples : [Faire passer un message](narration.qmd).
+
+| Méthode | Paramètres principaux | Rôle |
+|---|---|---|
+| `highlight` | `values, color=None, others=None` | Met en avant des catégories ou séries ; grise le reste |
+| `reference_line` | `value, label=None, axis='y', of=None, fmt='{:.3g}'` | Ligne de référence : nombre, `'mean'` ou `'median'` de la colonne `of` ; `{value}` dans le texte |
+| `reference_band` | `low, high, label=None, axis='y', side='left'` | Zone de référence ombrée |
+| `mark_extremes` | `which='max', fmt='{:.3g}', series=None` | Signale le max, le min ou les deux (`'both'`) |
+| `message` | `text, title=None, loc='upper left'` | Encadré « à retenir » |
+
+```python
+(Chart(df).bar('region', 'rendement')
+    .highlight('Poro')
+    .reference_line('mean', of='rendement')
+    .message('Le Poro devance la moyenne de 23 %', title='À retenir'))
+```
+
+---
+
 ## Classe `Panels`
 
 ```python

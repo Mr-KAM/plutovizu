@@ -64,6 +64,7 @@ website:
           - themes.qmd
           - customization.qmd
           - panels.qmd
+          - narration.qmd
           - infographie.qmd
       - section: "Référence"
         contents:

@@ -36,6 +36,7 @@ from ._charts import (
     TextMixin,
     ComplexChartsMixin,
     SeabornMixin,
+    NarrativeMixin,
 )
 
 
@@ -50,6 +51,7 @@ class Chart(BasicChartsMixin,
             TextMixin,
             ComplexChartsMixin,
             SeabornMixin,
+            NarrativeMixin,
             DiagramsMixin):
     """
     EN: Fluent chart builder that wraps matplotlib for pandas DataFrames.

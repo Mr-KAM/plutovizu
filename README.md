@@ -136,6 +136,19 @@ fig = Panels(mosaic='AB;AC', labels='(a)')               # A sur toute la hauteu
 Chaque panneau reçoit un `Chart` ordinaire ; sans `panel=`, rien ne change. Détails dans la
 [documentation](https://mr-kam.github.io/plutovizu/panels.html).
 
+## Faire passer un message
+
+Cinq méthodes à chaîner après un graphique guident le regard :
+
+```python
+(Chart(df).bar('region', 'rendement')
+    .highlight('Poro')                         # met en avant, grise le reste
+    .reference_line('mean', of='rendement')    # « Moyenne : 3,25 »
+    .message('Le Poro devance la moyenne', title='À retenir'))
+
+Chart(df).line('annee', ['riz', 'mais']).reference_band(2, 2.5, 'Objectif').mark_extremes('both')
+```
+
 ## Thèmes
 
 Quinze thèmes maison pour sortir du style matplotlib classique :

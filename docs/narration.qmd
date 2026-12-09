@@ -1,0 +1,118 @@
+---
+title: "Faire passer un message"
+---
+
+```{python}
+#| include: false
+import numpy as np
+import pandas as pd
+from plutovizu import Chart, Panels, cm, set_theme
+
+set_theme('editorial')   # thème par défaut de la documentation
+```
+
+Un bon graphique dit **une chose**. Cinq méthodes, à chaîner après n'importe quel graphique,
+guident le regard du lecteur vers ce qu'il faut retenir :
+
+| Méthode | Rôle |
+|---|---|
+| `highlight(noms)` | Met en avant des catégories ou des séries, grise le reste |
+| `reference_line(valeur)` | Ligne de référence commentée : valeur fixe, moyenne ou médiane |
+| `reference_band(bas, haut)` | Zone de référence : seuil, objectif, optimum |
+| `mark_extremes('max')` | Signale le maximum et/ou le minimum |
+| `message(texte)` | Encadré « à retenir » |
+
+Elles complètent `annotation()`, `arrow()` et `caption()` (voir
+[Personnalisation](customization.qmd)), qui restent inchangées.
+
+## Mettre en avant
+
+`highlight` garde la couleur des éléments nommés et passe les autres dans un gris accordé au
+thème. Le nom est une **catégorie** (étiquette de l'axe) ou une **série** (nom de la courbe,
+du groupe de barres) :
+
+```{python}
+#| fig-cap: "Une région mise en avant, comparée à la moyenne"
+regions = pd.DataFrame({
+    'region': ['Gbêkê', 'Poro', 'Bélier', 'Hambol', 'Iffou', 'Tchologo'],
+    'rendement': [3.1, 4.2, 2.8, 3.6, 2.5, 3.3]})
+(Chart(regions, figsize=cm(16, 9))
+    .bar('region', 'rendement')
+    .highlight('Poro')
+    .reference_line('mean', of='rendement')
+    .labels(ylabel='Rendement (t/ha)')
+    .title('Le Poro devance les autres régions')
+    .show())
+```
+
+Sur des courbes, la série mise en avant passe au premier plan ; `color=` change sa couleur
+(une seule, ou un dictionnaire `{nom: couleur}`), `others=` celle des autres :
+
+```{python}
+#| fig-cap: "Une série mise en avant, son maximum signalé"
+annees = pd.DataFrame({'annee': range(2015, 2025),
+                       'Riz': [2.1, 2.3, 2.2, 2.6, 2.8, 2.5, 3.0, 3.3, 3.1, 3.6],
+                       'Maïs': [1.8, 1.9, 2.0, 1.9, 2.1, 2.2, 2.1, 2.3, 2.4, 2.3],
+                       'Mil': [0.9, 1.0, 0.8, 1.1, 1.0, 1.2, 1.1, 1.0, 1.2, 1.3]})
+(Chart(annees, figsize=cm(16, 9))
+    .line('annee', ['Riz', 'Maïs', 'Mil'])
+    .set_legend()
+    .highlight('Riz', color='#d1495b')
+    .mark_extremes(series='Riz')
+    .title('Le riz progresse le plus vite')
+    .show())
+```
+
+## Situer par rapport à une référence
+
+`reference_line` accepte un nombre, `'mean'` ou `'median'` (avec la colonne `of=`). Le texte
+s'écrit au bout de la ligne ; `{value}` y insère la valeur, avec une virgule décimale.
+`axis='x'` trace une ligne verticale (une date, un changement de pratique…).
+`reference_band` ombre une zone entre deux valeurs ; `side='right'` déplace son texte à
+droite s'il gêne les données :
+
+```{python}
+#| fig-cap: "Zone optimale, objectif et événement daté"
+rng = np.random.default_rng(4)
+suivi = pd.DataFrame({'semaine': range(1, 21),
+                      'temperature': 27 + 2.5 * np.sin(np.arange(20) / 3) + rng.normal(0, 0.4, 20)})
+(Chart(suivi, figsize=cm(16, 9))
+    .line('semaine', 'temperature')
+    .reference_band(25, 28, 'Optimum de croissance', side='right')
+    .reference_line(30, 'Seuil de stress : {value} °C')
+    .reference_line(8, 'Irrigation', axis='x')
+    .mark_extremes('both')
+    .labels(xlabel='Semaine', ylabel='Température (°C)')
+    .show())
+```
+
+## Conclure
+
+`message` place un encadré dans le graphique, avec un titre facultatif en couleur
+d'accent. `loc` choisit le coin : `'upper left'` (défaut), `'upper right'`,
+`'lower left'`, `'lower right'`, `'upper center'`, `'lower center'` ou `'center'`.
+L'encadré est opaque : laissez-lui de la place (`set_limits(ylim=…)`) s'il recouvre des données.
+
+```{python}
+#| fig-cap: "Message clé en haut à droite"
+essai = pd.DataFrame({'dose': ['0', '40', '80', '120'], 'rendement': [3.1, 3.9, 4.3, 4.4]})
+(Chart(essai, figsize=cm(16, 9))
+    .bar('dose', 'rendement')
+    .highlight('80')
+    .message('+39 % de rendement avec 80 kg N/ha ;\nau-delà, le gain devient faible',
+             title='À retenir', loc='upper left')
+    .set_limits(ylim=(0, 6.5))                  # de la place pour l'encadré
+    .labels(xlabel='Azote (kg N/ha)', ylabel='Rendement (t/ha)')
+    .show())
+```
+
+::: {.callout-note}
+## Bon à savoir
+- Ces méthodes s'appliquent au graphique **déjà tracé** : appelez-les après `bar()`,
+  `line()`… Elles fonctionnent aussi dans un panneau de [Panels](panels.qmd).
+- `highlight` reconnaît les barres (catégories ou groupes de barres groupées) et les
+  courbes ; un nom inconnu lève une erreur qui liste les noms disponibles.
+- Les lignes et zones de référence n'apparaissent pas dans la légende.
+- Nombres : `fmt='{:.3g}'` par défaut, écrit avec une virgule ; un autre format
+  (`fmt='{:.1f}'`) est appliqué tel quel.
+:::
