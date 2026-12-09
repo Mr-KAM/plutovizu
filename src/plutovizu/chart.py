@@ -1066,7 +1066,8 @@ class Chart(DiagramsMixin):
         fonts = temp_chart.get_available_fonts(pattern)
         if limit:
             fonts = fonts[:limit]
-        print(f"Available fonts{f' (filtered by \"{pattern}\")' if pattern else ''}: {len(fonts)} found")
+        filtre = f' (filtered by "{pattern}")' if pattern else ''
+        print(f"Available fonts{filtre}: {len(fonts)} found")
         print("-" * 50)
         for i, font in enumerate(fonts, 1):
             print(f"{i:3d}. {font}")

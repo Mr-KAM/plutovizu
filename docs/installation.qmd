@@ -4,7 +4,7 @@ title: "Installation"
 
 ## Prérequis
 
-- Python ≥ 3.12
+- Python ≥ 3.10
 - pip ou [uv](https://docs.astral.sh/uv/) (gestionnaire de paquets recommandé)
 
 ---

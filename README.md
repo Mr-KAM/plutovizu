@@ -25,7 +25,7 @@ Ou avec `uv` :
 uv add plutovizu
 ```
 
-**Dépendances :** matplotlib, pandas, numpy, seaborn, scipy, pyfonts, drawarrow, bumplot, pypalettes… (Python ≥ 3.12).
+**Dépendances :** matplotlib, pandas, numpy, seaborn, scipy, pyfonts, drawarrow, bumplot, pypalettes… (Python ≥ 3.10).
 Plus de 2 700 palettes [pypalettes](https://github.com/y-sunflower/pypalettes) : `chart.set_colors('Hiroshige')`.
 Les polices **Fira Sans** (par défaut) et **Inter** sont incluses ; un graphique mesure
 16 × 10 cm par défaut (`figsize=cm(24, 12)` pour une autre taille en centimètres).
