@@ -31,6 +31,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python }}
+          cache-suffix: ${{ matrix.resolution }}
 
       - name: Tests (versions les plus récentes, verrouillées par uv.lock)
         if: matrix.resolution == 'highest'
@@ -50,5 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
+        with:
+          cache-suffix: build
       - run: uv build
       - run: uvx twine check --strict dist/*

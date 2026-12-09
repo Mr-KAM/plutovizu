@@ -30,6 +30,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.12"
+          cache-suffix: docs
 
       - name: Environnement Python et noyau Jupyter « plutovizu »
         run: |
