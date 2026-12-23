@@ -1,0 +1,17 @@
+{
+  "title": "plutovizu : API chaînable autour de matplotlib pour visualiser des DataFrames pandas",
+  "description": "<p>plutovizu est une bibliothèque Python de visualisation de données basée sur matplotlib. Son API chaînable permet de créer des graphiques à partir de DataFrames pandas : graphiques usuels et statistiques, climatologie, pédologie, écologie, cartes, graphes et recherche opérationnelle, analyse qualitative. Elle propose aussi des figures à plusieurs panneaux, des annotations narratives, un export HTML interactif et des graphiques animés.</p><p>plutovizu is a Python data visualization library built on matplotlib, with a chainable API for creating charts from pandas DataFrames.</p><p>Documentation : <a href=\"https://mr-kam.github.io/plutovizu/\">https://mr-kam.github.io/plutovizu/</a></p>",
+  "upload_type": "software",
+  "version": "0.2.1",
+  "creators": [
+    {
+      "name": "KAMBOU, Anicet Cyrille",
+      "affiliation": "Institut National Polytechnique Félix Houphouët-Boigny (INP-HB)",
+      "orcid": "0009-0000-4755-3196"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "language": "fra",
+  "keywords": ["Python", "data visualization", "visualisation de données", "matplotlib", "pandas", "climatology", "soil science", "ecology"]
+}

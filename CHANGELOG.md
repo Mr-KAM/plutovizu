@@ -4,6 +4,15 @@ Toutes les évolutions notables de plutovizu. Format inspiré de
 [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; versions selon
 [SemVer](https://semver.org/lang/fr/).
 
+## [0.2.1] — 2026-12-23
+
+Version sans changement de code ni d'API : elle prépare l'archivage sur Zenodo.
+
+### Ajouté
+
+- Métadonnées de citation (`CITATION.cff`) et d'archivage (`.zenodo.json`).
+- Auteur indiqué dans les métadonnées du paquet ; section « Citer plutovizu » du README.
+
 ## [0.2.0] — 2026-12-09
 
 Version compatible avec la 0.1.0 : le code écrit pour la 0.1.0 fonctionne sans changement.
@@ -49,5 +58,6 @@ Version compatible avec la 0.1.0 : le code écrit pour la 0.1.0 fonctionne sans 
 
 Première version publiée sur PyPI.
 
+[0.2.1]: https://github.com/Mr-KAM/plutovizu/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Mr-KAM/plutovizu/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Mr-KAM/plutovizu/releases/tag/v0.1.0

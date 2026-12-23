@@ -298,6 +298,14 @@ Chart.print_available_palettes()
 Chart.print_available_palettes(category='seaborn', limit=10)
 ```
 
+## Citer plutovizu
+
+> Kambou, A. C. (2026). *plutovizu : API chaînable autour de matplotlib pour visualiser des
+> DataFrames pandas* (version 0.2.1) [Logiciel]. https://github.com/Mr-KAM/plutovizu
+
+GitHub propose aussi cette référence en APA et BibTeX (bouton « Cite this repository »),
+à partir de [`CITATION.cff`](CITATION.cff).
+
 ## Développement
 
 ```text
@@ -341,7 +349,8 @@ quarto render docs # génère la documentation
 ### Publier une version
 
 1. Mettre à jour `version` dans `pyproject.toml` et `__version__` dans
-   `src/plutovizu/__init__.py`, compléter `CHANGELOG.md`, pousser sur `main` (CI verte).
+   `src/plutovizu/__init__.py`, `CITATION.cff` (avec la date) et `.zenodo.json`,
+   compléter `CHANGELOG.md`, pousser sur `main` (CI verte).
 2. Publier sur PyPI depuis sa machine (jeton d'API dans `~/.pypirc`) :
 
    ```bash

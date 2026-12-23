@@ -16,7 +16,10 @@ docs/*.quarto_ipynb
 docs/**/*.quarto_ipynb
 docs/**/*_files/
 docs/site_libs/
-.claude/
+
+# Dossiers cachés des outils locaux
+.*/
+!.github/
 command.md
 nul_renomme.png
 1-build-package.cmd

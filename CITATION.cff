@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Si vous utilisez plutovizu, merci de le citer ainsi."
+type: software
+title: "plutovizu : API chaînable autour de matplotlib pour visualiser des DataFrames pandas"
+version: 0.2.1
+date-released: 2026-12-23
+authors:
+  - family-names: Kambou
+    given-names: Anicet Cyrille
+    affiliation: "Institut National Polytechnique Félix Houphouët-Boigny (INP-HB)"
+    orcid: "https://orcid.org/0009-0000-4755-3196"
+license: MIT
+repository-code: "https://github.com/Mr-KAM/plutovizu"
+url: "https://mr-kam.github.io/plutovizu/"
+repository-artifact: "https://pypi.org/project/plutovizu/"
+keywords:
+  - Python
+  - data visualization
+  - visualisation de données
+  - matplotlib
+  - pandas
+  - climatology
+  - soil science
+  - ecology
